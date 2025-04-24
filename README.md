@@ -1,5 +1,25 @@
 # Web-dev-tha
 
+## installation
+
+### Frontend
+    In recipe-app directory:
+    npm install react-router-dom
+### Backend
+    In recipe-api directory:
+    npm init -y
+    npm install express cors
+
+    Database (PostgreSQL):
+    Install PostgreSQL on your device and then in the recipe api directory:
+    npm install pg and npm install dotenv 
+
+### Start up 
+
+npm start to run the frontend. port 3000 
+
+node index.js to run the frontend port 5000
+make sure the database server is running and you have set up .env accordingly
 
 
 ## Getting started
