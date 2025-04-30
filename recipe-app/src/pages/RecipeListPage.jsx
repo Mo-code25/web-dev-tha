@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchRecipes, deleteRecipe, duplicateRecipe } from '../api/recipes';
 
-
 function RecipeListPage() {
     const [recipes, setRecipes] = useState([]);
     const [error, setError] = useState(null);
@@ -14,8 +13,6 @@ function RecipeListPage() {
             .then((data) => {
                 setRecipes(data);
                 setLoading(false);
-                
-                
             })
             .catch((err) => {
                 setError('Failed to load recipes');
@@ -30,14 +27,13 @@ function RecipeListPage() {
                 await deleteRecipe(id);
                 setRecipes((prev) => prev.filter((recipe) => recipe.id !== id));
                 setMessage('Recipe deleted successfully.');
-
-                
             } catch (err) {
                 console.error('Error deleting recipe:', err);
                 setError('Failed to delete recipe');
             }
         }
     };
+
     const handleDuplicate = async (id) => {
         try {
             const newRecipe = await duplicateRecipe(id);
@@ -55,10 +51,10 @@ function RecipeListPage() {
     return (
         <div style={{ padding: '2rem', fontFamily: 'Arial, sans-serif' }}>
             {message && (
-    <div style={{ margin: '1rem 0', color: 'green', fontWeight: 'bold' }}>
-        {message}
-    </div>
-)}
+                <div style={{ margin: '1rem 0', color: 'green', fontWeight: 'bold' }}>
+                    {message}
+                </div>
+            )}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h2>Recipe List</h2>
                 <Link
@@ -68,14 +64,14 @@ function RecipeListPage() {
                         color: '#fff',
                         padding: '0.5rem 1rem',
                         borderRadius: '5px',
-                        textDecoration: 'none'
+                        textDecoration: 'none',
                     }}
                 >
                     + Add New Recipe
                 </Link>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '1.5rem', marginTop: '1rem' }}>
-                {recipes.map(recipe => (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
+                {recipes.map((recipe) => (
                     <div
                         key={recipe.id}
                         style={{
@@ -83,7 +79,7 @@ function RecipeListPage() {
                             borderRadius: '8px',
                             padding: '1rem',
                             backgroundColor: '#f9f9f9',
-                            boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+                            boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
                         }}
                     >
                         <img
@@ -93,15 +89,31 @@ function RecipeListPage() {
                         />
                         <h3 style={{ marginTop: '0.5rem' }}>{recipe.title}</h3>
                         <p style={{ fontSize: '0.9rem', color: '#555' }}>{recipe.description}</p>
-                        <div style={{ marginTop: '0.5rem', display: 'flex', justifyContent: 'space-between' }}>
+                        <div style={{ marginTop: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                            {/* Link uses numeric ID now */}
                             <Link
                                 to={`/recipes/${recipe.id}`}
                                 style={{
-                                    color: '#007bff',
-                                    textDecoration: 'underline'
+                                    backgroundColor: '#17a2b8',
+                                    color: '#fff',
+                                    padding: '0.4rem 0.8rem',
+                                    borderRadius: '4px',
+                                    textDecoration: 'none',
                                 }}
                             >
-                                View Details
+                                View
+                            </Link>
+                            <Link
+                                to={`/edit/${recipe.id}`}
+                                style={{
+                                    backgroundColor: '#007bff',
+                                    color: '#fff',
+                                    padding: '0.4rem 0.8rem',
+                                    borderRadius: '4px',
+                                    textDecoration: 'none',
+                                }}
+                            >
+                                Edit
                             </Link>
                             <button
                                 onClick={() => handleDelete(recipe.id)}
@@ -109,27 +121,26 @@ function RecipeListPage() {
                                     backgroundColor: '#dc3545',
                                     color: '#fff',
                                     border: 'none',
-                                    padding: '0.3rem 0.6rem',
+                                    padding: '0.4rem 0.8rem',
                                     borderRadius: '4px',
-                                    cursor: 'pointer'
+                                    cursor: 'pointer',
                                 }}
                             >
                                 Delete
                             </button>
                             <button
-    onClick={() => handleDuplicate(recipe.id)}
-    style={{
-        backgroundColor: '#ffc107',
-        color: '#000',
-        border: 'none',
-        padding: '0.3rem 0.6rem',
-        borderRadius: '4px',
-        cursor: 'pointer',
-        marginLeft: '0.5rem'
-    }}
->
-    Duplicate
-</button>
+                                onClick={() => handleDuplicate(recipe.id)}
+                                style={{
+                                    backgroundColor: '#ffc107',
+                                    color: '#000',
+                                    border: 'none',
+                                    padding: '0.4rem 0.8rem',
+                                    borderRadius: '4px',
+                                    cursor: 'pointer',
+                                }}
+                            >
+                                Duplicate
+                            </button>
                         </div>
                     </div>
                 ))}

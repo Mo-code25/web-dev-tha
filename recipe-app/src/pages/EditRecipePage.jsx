@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import '../styles/EditRecipePage.css';  // Import custom styles
 
 function EditRecipePage() {
     const { id } = useParams();
@@ -9,7 +10,7 @@ function EditRecipePage() {
         description: '',
         ingredients: '',
         instructions: '',
-        image: null, // Now null to handle file input
+        image: null,
     });
     const [message, setMessage] = useState(null);
 
@@ -27,36 +28,27 @@ function EditRecipePage() {
 
     const handleChange = (e) => {
         const { name, value, type, files } = e.target;
-        if (type === 'file') {
-            setRecipe((prev) => ({
-                ...prev,
-                [name]: files[0], // Handle image file upload
-            }));
-        } else {
-            setRecipe((prev) => ({
-                ...prev,
-                [name]: value,
-            }));
-        }
+        setRecipe((prev) => ({
+            ...prev,
+            [name]: type === 'file' ? files[0] : value,
+        }));
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-
         const formData = new FormData();
         formData.append('title', recipe.title);
         formData.append('description', recipe.description);
         formData.append('ingredients', recipe.ingredients);
         formData.append('instructions', recipe.instructions);
-
-        if (recipe.image) {
-            formData.append('image', recipe.image); // Append the image file if it exists
+        if (recipe.image instanceof File) {
+            formData.append('image', recipe.image);
         }
 
         try {
             const res = await fetch(`http://localhost:9000/api/recipes/${id}`, {
                 method: 'PUT',
-                body: formData, // Use FormData for file upload
+                body: formData,
             });
 
             if (!res.ok) throw new Error('Update failed');
@@ -69,63 +61,81 @@ function EditRecipePage() {
     };
 
     return (
-        <div className="max-w-2xl mx-auto p-4">
-            <h2 className="text-2xl font-bold mb-4">Edit Recipe</h2>
-            {message && <p className="mb-4 text-red-500">{message}</p>}
-            <form onSubmit={handleSubmit} className="space-y-4" encType="multipart/form-data">
-                <div>
-                    <label className="block font-medium">Title</label>
+        <div className="edit-recipe-page">
+            <h2 className="title">Edit Recipe</h2>
+
+            {message && <div className="message error">{message}</div>}
+
+            <form onSubmit={handleSubmit} className="form" encType="multipart/form-data">
+                <div className="form-group">
+                    <label className="label">Title</label>
                     <input
                         type="text"
                         name="title"
                         value={recipe.title}
                         onChange={handleChange}
-                        className="w-full border rounded px-3 py-2"
+                        className="input"
                         required
                     />
                 </div>
-                <div>
-                    <label className="block font-medium">Description</label>
+
+                <div className="form-group">
+                    <label className="label">Description</label>
                     <textarea
                         name="description"
                         value={recipe.description}
                         onChange={handleChange}
-                        className="w-full border rounded px-3 py-2"
+                        rows="3"
+                        className="textarea"
                         required
                     />
                 </div>
-                <div>
-                    <label className="block font-medium">Ingredients</label>
+
+                <div className="form-group">
+                    <label className="label">Ingredients</label>
                     <textarea
                         name="ingredients"
                         value={recipe.ingredients}
                         onChange={handleChange}
-                        className="w-full border rounded px-3 py-2"
+                        rows="4"
+                        className="textarea"
                         required
                     />
                 </div>
-                <div>
-                    <label className="block font-medium">Instructions</label>
+
+                <div className="form-group">
+                    <label className="label">Instructions</label>
                     <textarea
                         name="instructions"
                         value={recipe.instructions}
                         onChange={handleChange}
-                        className="w-full border rounded px-3 py-2"
+                        rows="5"
+                        className="textarea"
                         required
                     />
                 </div>
-                <div>
-                    <label className="block font-medium">Upload New Image</label>
+
+                <div className="form-group">
+                    <label className="label">Current Image</label>
+                    {recipe.image && typeof recipe.image === 'string' && (
+                        <img
+                            src={`http://localhost:9000${recipe.image}`}
+                            alt="Current Recipe"
+                            className="image"
+                        />
+                    )}
+                    <label className="label">Upload New Image</label>
                     <input
                         type="file"
                         name="image"
                         onChange={handleChange}
-                        className="w-full border rounded px-3 py-2"
+                        className="file-input"
                     />
                 </div>
+
                 <button
                     type="submit"
-                    className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded"
+                    className="submit-button"
                 >
                     Update Recipe
                 </button>

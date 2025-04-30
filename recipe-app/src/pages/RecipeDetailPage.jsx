@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom'; // Import Link here as well
-import { fetchRecipe } from '../api/recipes'; // Assuming you have this fetchRecipe function
+import { useParams, Link } from 'react-router-dom';  // Add Link here
+import { fetchRecipe } from '../api/recipes';
 
 function RecipeDetailPage() {
-    const { id } = useParams(); // Get the ID from the URL (e.g., /recipes/1)
+    const { id } = useParams();
     const [recipe, setRecipe] = useState(null);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -11,41 +11,54 @@ function RecipeDetailPage() {
     useEffect(() => {
         fetchRecipe(id)
             .then((data) => {
-                setRecipe(data); // Set the recipe in the state
-                setLoading(false); // Loading is complete
+                setRecipe(data);
+                setLoading(false);
             })
             .catch((err) => {
                 setError('Failed to load recipe');
-                setLoading(false); // Catch error
+                setLoading(false);
                 console.error(err);
             });
-    }, [id]); // Re-run this effect whenever the id changes
+    }, [id]);
 
     if (loading) return <p>Loading...</p>;
-    if (error) return <p>{error}</p>;
+    if (error) return <p style={{ color: 'red' }}>{error}</p>;
 
     return (
-        <div style={{ padding: '2rem' }}>
+        <div style={{ padding: '2rem', fontFamily: 'Arial, sans-serif' }}>
             <h2>{recipe.title}</h2>
-            <p>{recipe.description}</p>
-            <img
-                src={recipe.image ? `http://localhost:9000${recipe.image}` : 'https://via.placeholder.com/250'}
-                alt={recipe.title}
-                style={{ width: '20rem', height: '20rem', objectFit: 'cover', borderRadius: '6px' }}
-            />
-            <p>Full recipe steps would be here...</p>
 
-            {/* Edit Link */}
+            {/* Image preview */}
+            <img
+                src={recipe.image ? `http://localhost:9000${recipe.image}` : 'https://via.placeholder.com/300'}
+                alt={recipe.title}
+                style={{ width: '300px', height: '300px', objectFit: 'cover', borderRadius: '8px', marginBottom: '1rem' }}
+            />
+
+            {/* Recipe details */}
+            <div style={{ lineHeight: '1.6', maxWidth: '600px' }}>
+                <p><strong>Description:</strong> {recipe.description}</p>
+                <p><strong>Ingredients:</strong></p>
+                <pre style={{ background: '#f1f1f1', padding: '1rem', borderRadius: '6px' }}>
+                    {recipe.ingredients}
+                </pre>
+                <p><strong>Instructions:</strong></p>
+                <pre style={{ background: '#f9f9f9', padding: '1rem', borderRadius: '6px' }}>
+                    {recipe.instructions}
+                </pre>
+            </div>
+
+            {/* Edit link */}
             <Link
                 to={`/edit/${recipe.id}`}
                 style={{
                     display: 'inline-block',
-                    marginTop: '1rem',
+                    marginTop: '1.5rem',
                     padding: '0.5rem 1rem',
                     backgroundColor: '#007bff',
                     color: '#fff',
                     borderRadius: '4px',
-                    textDecoration: 'none'
+                    textDecoration: 'none',
                 }}
             >
                 Edit Recipe
