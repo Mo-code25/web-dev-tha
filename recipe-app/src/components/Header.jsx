@@ -14,6 +14,8 @@ function Header() {
                 <ul className="nav-list">
                     <li><NavLink to="/" className={({ isActive }) => isActive ? 'active' : ''} end>Home</NavLink></li>
                     <li><NavLink to="/recipes" className={({ isActive }) => isActive ? 'active' : ''}>Recipes</NavLink></li>
+                    {/* New Link to Add Recipe */}
+                    <li><NavLink to="/add_recipes" className={({ isActive }) => isActive ? 'active' : ''}>Add New Recipe</NavLink></li>
                 </ul>
             </nav>
         </header>

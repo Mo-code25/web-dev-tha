@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import { fetchRecipe } from '../api/recipes'; // Wir holen uns die Funktion aus der api/recipes.js
+import { useParams, Link } from 'react-router-dom'; // Import Link here as well
+import { fetchRecipe } from '../api/recipes'; // Assuming you have this fetchRecipe function
 
 function RecipeDetailPage() {
-    const { id } = useParams(); // Hole die ID aus der URL (z.B. /recipes/1)
+    const { id } = useParams(); // Get the ID from the URL (e.g., /recipes/1)
     const [recipe, setRecipe] = useState(null);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -11,25 +11,45 @@ function RecipeDetailPage() {
     useEffect(() => {
         fetchRecipe(id)
             .then((data) => {
-                setRecipe(data); // Setze das Rezept in den State
-                setLoading(false); // Laden abgeschlossen
+                setRecipe(data); // Set the recipe in the state
+                setLoading(false); // Loading is complete
             })
             .catch((err) => {
                 setError('Failed to load recipe');
-                setLoading(false); // Fehler abgefangen
+                setLoading(false); // Catch error
                 console.error(err);
             });
-    }, [id]); // Wir hören auf die ID, damit wir es neu laden, wenn sich die ID ändert
+    }, [id]); // Re-run this effect whenever the id changes
 
     if (loading) return <p>Loading...</p>;
     if (error) return <p>{error}</p>;
 
     return (
-        <div>
+        <div style={{ padding: '2rem' }}>
             <h2>{recipe.title}</h2>
             <p>{recipe.description}</p>
-            <img src={recipe.image} alt={recipe.title} style={{ maxWidth: '400px' }} />
+            <img
+                src={recipe.image ? `http://localhost:9000${recipe.image}` : 'https://via.placeholder.com/250'}
+                alt={recipe.title}
+                style={{ width: '20rem', height: '20rem', objectFit: 'cover', borderRadius: '6px' }}
+            />
             <p>Full recipe steps would be here...</p>
+
+            {/* Edit Link */}
+            <Link
+                to={`/edit/${recipe.id}`}
+                style={{
+                    display: 'inline-block',
+                    marginTop: '1rem',
+                    padding: '0.5rem 1rem',
+                    backgroundColor: '#007bff',
+                    color: '#fff',
+                    borderRadius: '4px',
+                    textDecoration: 'none'
+                }}
+            >
+                Edit Recipe
+            </Link>
         </div>
     );
 }
