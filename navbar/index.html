@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--=============== UICONS ===============-->
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <!--=============== CSS ===============-->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <title>Responsive bottom navigation</title>
+</head>
+<body>
+  <!--=============== HEADER ===============-->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <img src="assets/img/logo.png" alt="" class="nav__img" />
+
+      <!-- Search bar -->
+      <div class="nav__search">
+        <input type="text" id="searchInput" placeholder="Search Recipe..." />
+      </div>
+
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a href="#home" class="nav__link active-link">
+              <i class="fi fi-rr-house-blank nav__icon"></i>
+              <span class="nav__name">Home</span>
+            </a>
+          </li>
+          <li class="nav__item">
+            <a href="#explore" class="nav__link">
+              <i class="fi fi-rr-cardinal-compass nav__icon"></i>
+              <span class="nav__name">Explore</span>
+            </a>
+          </li>
+          <li class="nav__item">
+            <a href="#add" class="nav__link">
+              <i class="fi fi-rr-add nav__icon"></i>
+              <span class="nav__name">Add Recipe</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </nav>
+  </header>
+
+  <main>
+    <!--=============== HOME ===============-->
+    <section class="container section section__height" id="home">
+      <h2 class="section__title">Home</h2>
+    </section>
+
+    <!--=============== EXPLORE ===============-->
+    <section class="container section section__height" id="explore">
+      <h2 class="section__title">Explore</h2>
+      <div class="recipe" data-tags="vegan spicy" data-name="Veggie Chili">Veggie Chili 🌶️ (vegan)</div>
+      <div class="recipe" data-tags="sweet dessert" data-name="Brownies">Brownies 🍫 (dessert)</div>
+      <div class="recipe" data-tags="quick lunch" data-name="Pasta Salad">Pasta Salad 🥗 (lunch)</div>
+    </section>
+
+    <!--=============== ADD ===============-->
+    <section class="container section section__height" id="add">
+      <h2 class="section__title">Add Recipe</h2>
+    </section>
+  </main>
+
+  <!--=============== MAIN JS ===============-->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
