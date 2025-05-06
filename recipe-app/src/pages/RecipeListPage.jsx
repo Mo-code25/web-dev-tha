@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { fetchRecipes, deleteRecipe, duplicateRecipe } from '../api/recipes';
+import RecipeCard from '../components/RecipeCard';  // Make sure the import path is correct
+
 
 function RecipeListPage() {
     const [recipes, setRecipes] = useState([]);
@@ -57,92 +58,15 @@ function RecipeListPage() {
             )}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h2>Recipe List</h2>
-                <Link
-                    to="/add"
-                    style={{
-                        backgroundColor: '#28a745',
-                        color: '#fff',
-                        padding: '0.5rem 1rem',
-                        borderRadius: '5px',
-                        textDecoration: 'none',
-                    }}
-                >
-                    + Add New Recipe
-                </Link>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
                 {recipes.map((recipe) => (
-                    <div
-                        key={recipe.id}
-                        style={{
-                            border: '1px solid #ddd',
-                            borderRadius: '8px',
-                            padding: '1rem',
-                            backgroundColor: '#f9f9f9',
-                            boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-                        }}
-                    >
-                        <img
-                            src={recipe.image ? `http://localhost:9000${recipe.image}` : 'https://via.placeholder.com/250'}
-                            alt={recipe.title}
-                            style={{ width: '100%', height: '150px', objectFit: 'cover', borderRadius: '6px' }}
-                        />
-                        <h3 style={{ marginTop: '0.5rem' }}>{recipe.title}</h3>
-                        <p style={{ fontSize: '0.9rem', color: '#555' }}>{recipe.description}</p>
-                        <div style={{ marginTop: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                            {/* Link uses numeric ID now */}
-                            <Link
-                                to={`/recipes/${recipe.id}`}
-                                style={{
-                                    backgroundColor: '#17a2b8',
-                                    color: '#fff',
-                                    padding: '0.4rem 0.8rem',
-                                    borderRadius: '4px',
-                                    textDecoration: 'none',
-                                }}
-                            >
-                                View
-                            </Link>
-                            <Link
-                                to={`/edit/${recipe.id}`}
-                                style={{
-                                    backgroundColor: '#007bff',
-                                    color: '#fff',
-                                    padding: '0.4rem 0.8rem',
-                                    borderRadius: '4px',
-                                    textDecoration: 'none',
-                                }}
-                            >
-                                Edit
-                            </Link>
-                            <button
-                                onClick={() => handleDelete(recipe.id)}
-                                style={{
-                                    backgroundColor: '#dc3545',
-                                    color: '#fff',
-                                    border: 'none',
-                                    padding: '0.4rem 0.8rem',
-                                    borderRadius: '4px',
-                                    cursor: 'pointer',
-                                }}
-                            >
-                                Delete
-                            </button>
-                            <button
-                                onClick={() => handleDuplicate(recipe.id)}
-                                style={{
-                                    backgroundColor: '#ffc107',
-                                    color: '#000',
-                                    border: 'none',
-                                    padding: '0.4rem 0.8rem',
-                                    borderRadius: '4px',
-                                    cursor: 'pointer',
-                                }}
-                            >
-                                Duplicate
-                            </button>
-                        </div>
-                    </div>
+                    <RecipeCard 
+                        key={recipe.id} 
+                        recipe={recipe} 
+                        onDelete={handleDelete} 
+                        onDuplicate={handleDuplicate} 
+                    />
                 ))}
             </div>
         </div>

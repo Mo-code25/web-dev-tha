@@ -1,0 +1,59 @@
+/* HomePage.css */
+
+/* Page background with light green gradient and transparency */
+.home-page {
+    background: linear-gradient(135deg, rgba(144, 238, 144, 0.7), rgba(144, 238, 144, 0.4)); /* Light green with transparency */
+    padding: 2rem;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    min-height: 100vh; /* Ensures the page covers full height */
+}
+
+/* Welcome Section */
+.welcome-section {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.title {
+    font-size: 2.5rem;
+    color: #28a745; /* Darker green for the title */
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.subheading {
+    font-size: 1.5rem;
+    color: #555; /* Slightly darker color for subheading */
+    font-weight: 300;
+}
+
+/* Recipe Grid */
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    justify-items: center;
+}
+
+/* Recipe Card Hover Effect */
+.recipe-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Add media queries to ensure it looks great on smaller screens */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .subheading {
+        font-size: 1.2rem;
+    }
+}
