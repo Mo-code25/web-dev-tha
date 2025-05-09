@@ -219,7 +219,118 @@ img {
         max-width: 240px; /* Kürzerer Wert, je nachdem, wie du es möchtest */
     }
   }
-  
+ 
+/*=============== FOOTER ===============*/
+.footer {
+  background-color: #fff;
+  color: #000;
+  padding: 4rem 1.5rem 6rem; /* Extra bottom padding gegen navbar-overlap */
+  border-top: 1px solid #e5e7eb;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  color: #111827;
+}
+
+.footer-subtitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #111;
+}
+
+.footer-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin: 0.6rem 0;
+}
+
+.footer-links a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #000;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--first-color-alt);
+  transform: translateX(4px);
+}
+
+.footer-link {
+  color: #000;
+  font-weight: 500;
+  font-size: 0.95rem;
+  display: inline-block;
+  margin-top: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.footer-link:hover {
+  color: var(--first-color-alt);
+  text-decoration: underline;
+}
+
+.social-icons {
+  display: flex;
+  gap: 1.2rem;
+  margin-top: 0.8rem;
+}
+
+.social-icons a {
+  font-size: 1.6rem;
+  color: #000;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-icons a:hover {
+  transform: scale(1.15);
+  color: var(--first-color-alt);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 3rem;
+  font-size: 0.85rem;
+  color: #6b7280;
+  padding-top: 1.5rem;
+  border-top: 1px solid #ddd;
+}
+
+/* Mobile Fix: Stelle sicher, dass Footer über Bottom Nav sichtbar bleibt */
+@media screen and (max-width: 768px) {
+  .footer {
+    padding-bottom: 6rem; /* genug Platz für Mobile Navbars */
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .footer-container {
+    padding-left: 5vw; /* verschiebt alles leicht nach rechts */
+  }
+}
 
 /*=============== MEDIA QUERIES ===============*/
 
