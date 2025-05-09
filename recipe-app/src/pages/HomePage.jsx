@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { fetchRecipes } from '../api/recipes';
 import RecipeCard from '../components/RecipeCard'; 
+
 import '../styles/App.css'; // Import custom styles for the homepage
 
 function HomePage() {
@@ -17,11 +18,21 @@ function HomePage() {
     }, []);
 
     return (
-        <div className="home-page">
+        <section className='hero'>
+        <div className="hero-container">
             <div className="welcome-section">
-                <h2 className="title">Welcome to the Recipe App</h2>
-                <h3 className="subheading">Discover Delicious Recipes!</h3>
+                <h2 className="title">Welcome to GreenFork! </h2>
+                <h3 className="subheading">Find sustainable recipes to nourish yourself and the planet.</h3>  
+                <button className="explore-btn">Explore Recipes</button>
+               
             </div>
+            <div className="salad-image">
+                <img src="/salad.jpg" alt="Salad" className='salad-img' />
+                
+            </div>
+
+
+            
             <div className="recipe-grid">
                 {recipes.map((recipe) => (
                     <RecipeCard 
@@ -33,6 +44,7 @@ function HomePage() {
                 ))}
             </div>
         </div>
+        </section>
     );
 }
 

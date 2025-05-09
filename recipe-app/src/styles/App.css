@@ -9,24 +9,55 @@
     min-height: 100vh; /* Ensures the page covers full height */
 }
 
-/* Welcome Section */
+
+/* hero section with photo */
+.hero {
+    background-color: #f8f7f2;
+    padding: 60px 0;
+    display: flex;
+    justify-content: center; 
+  
+  }
+
+
+
+  .hero-container {
+    max-width: 1240px;
+  width: 100%;
+  padding: 0 20px; 
+  display: flex;
+  flex-wrap: wrap; 
+  justify-content: center; 
+
+  }
+
+/* Left column welcome text */
 .welcome-section {
-    text-align: center;
-    margin-bottom: 2rem;
+  
+   
+    max-width: 600px;
+   
+    margin-bottom: 0 20px; 
 }
 
-.title {
+
+
+.welcome-section .title {
     font-size: 2.5rem;
-    color: #28a745; /* Darker green for the title */
-    font-weight: 600;
-    margin-bottom: 0.5rem;
+    color: #5b8e7d;
+    margin-bottom: 16px;
+    font-weight: 700;
 }
 
 .subheading {
-    font-size: 1.5rem;
-    color: #555; /* Slightly darker color for subheading */
-    font-weight: 300;
+    font-size: 1.25rem;
+    color: #4a5759;
+    margin-bottom: 32px;
+    line-height: 1.6;
 }
+
+
+
 
 /* Recipe Grid */
 .recipe-grid {
@@ -36,6 +67,52 @@
     margin-top: 1.5rem;
     justify-items: center;
 }
+
+.explore-btn{
+    background-color: #8cb369;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.explore-btn:hover {
+    background-color: #7a9e59;
+  }
+
+/*right column image container */
+.salad-image{
+    width: 600px;
+    height: 350px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 0 20px;
+}  
+
+/* image styling */
+.salad-img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-radius: 8px;
+}
+
+/* Responsive Styles for Tablets*/
+@media (max-width: 900px) {
+    .hero-container {
+      flex-direction: column; /* Stacks content vertically */
+      text-align: center; 
+    }
+    .hero-image {
+        width: 100%; /* Full width on smaller screens */
+        max-width: 500px; /* Limits maximum width */
+        height: 300px; /* Slightly reduced height */
+      }
+    }
+
 
 /* Recipe Card Hover Effect */
 .recipe-card {
