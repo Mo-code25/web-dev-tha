@@ -1,7 +1,3 @@
-CREATE DATABASE recipes;
-
-\c recipes
-
 CREATE TABLE recipes (
     id SERIAL PRIMARY KEY,
     title TEXT NOT NULL,
@@ -10,4 +6,4 @@ CREATE TABLE recipes (
 );
 
 INSERT INTO recipes (title, ingredients, instructions)
-VALUES ('Pasta', 'Noodles, Tomato Sauce', 'Boil pasta and add sauce');
+VALUES ('Pasta3', 'Noodles, Tomato Sauce', 'Boil pasta and add sauce');
