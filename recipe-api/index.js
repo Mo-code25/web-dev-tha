@@ -3,7 +3,6 @@ const cors = require('cors');
 const multer = require('multer');
 const path = require('path');
 const pool = require('./db');
-const { id } = require('vuetify/locale');
 
 const app = express();
 const PORT = 9000;
@@ -29,7 +28,16 @@ const upload = multer({ storage });
 app.get('/api/recipes', async (req, res) => {
     try {
         const result = await pool.query('SELECT * FROM recipes');
-        res.json(result.rows);
+        // Map recipe_id to id
+        const recipes = result.rows.map((r) => ({
+            id: r.recipe_id,
+            title: r.title,
+            ingredients: r.ingredients,
+            instructions: r.instructions,
+            image: r.image,
+        }));
+
+        res.json(recipes);
     } catch (err) {
         console.error('Fehler beim Abrufen der Rezepte', err);
         res.status(500).json({ message: 'Error fetching recipes' });
@@ -40,13 +48,20 @@ app.get('/api/recipes', async (req, res) => {
 app.get('/api/recipes/:id', async (req, res) => {
     try {
         const { id } = req.params;
-        const result = await pool.query('SELECT * FROM recipes WHERE id = $1', [id]);
+        const result = await pool.query('SELECT * FROM recipes WHERE recipe_id = $1', [id]);
 
         if (result.rows.length === 0) {
             return res.status(404).json({ message: 'Recipe not found' });
         }
 
-        res.json(result.rows[0]);
+        res.json({
+            id: result.rows[0].recipe_id,
+            title: result.rows[0].title,
+            ingredients: result.rows[0].ingredients,
+            instructions: result.rows[0].instructions,
+            image: result.rows[0].image,
+        });
+
     } catch (err) {
         res.status(500).json({ message: 'Error fetching recipe' });
     }
