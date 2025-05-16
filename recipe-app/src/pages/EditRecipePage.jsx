@@ -8,8 +8,9 @@ function EditRecipePage() {
     const [recipe, setRecipe] = useState({
         title: '',
         description: '',
-        ingredients: '',
-        instructions: '',
+        servings: '',
+        prep_time: '',
+        cook_time: '',
         image: null,
     });
     const [message, setMessage] = useState(null);
@@ -92,10 +93,10 @@ function EditRecipePage() {
                 </div>
 
                 <div className="form-group">
-                    <label className="label">Ingredients</label>
+                    <label className="label">Servings</label>
                     <textarea
-                        name="ingredients"
-                        value={recipe.ingredients}
+                        name="servings"
+                        value={recipe.servings}
                         onChange={handleChange}
                         rows="4"
                         className="textarea"
@@ -104,10 +105,22 @@ function EditRecipePage() {
                 </div>
 
                 <div className="form-group">
-                    <label className="label">Instructions</label>
+                    <label className="label">Prep_time</label>
                     <textarea
-                        name="instructions"
-                        value={recipe.instructions}
+                        name="prep_time"
+                        value={recipe.prep_time}
+                        onChange={handleChange}
+                        rows="5"
+                        className="textarea"
+                        required
+                    />
+                </div>
+
+                <div className="form-group">
+                    <label className="label">Cook_time</label>
+                    <textarea
+                        name="prep_time"
+                        value={recipe.cook_time}
                         onChange={handleChange}
                         rows="5"
                         className="textarea"
