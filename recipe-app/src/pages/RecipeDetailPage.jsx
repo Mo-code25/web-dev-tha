@@ -30,7 +30,8 @@ function RecipeDetailPage() {
 
             {/* Image preview */}
             <img
-                src={recipe.image ? `http://localhost:9000${recipe.image}` : 'https://via.placeholder.com/300'}
+                //src={recipe.image ? `http://localhost:9000${recipe.image}` : 'https://via.placeholder.com/300'}
+                src={"/salad.jpg"}
                 alt={recipe.title}
                 style={{ width: '300px', height: '300px', objectFit: 'cover', borderRadius: '8px', marginBottom: '1rem' }}
             />
@@ -38,13 +39,22 @@ function RecipeDetailPage() {
             {/* Recipe details */}
             <div style={{ lineHeight: '1.6', maxWidth: '600px' }}>
                 <p><strong>Description:</strong> {recipe.description}</p>
+
+                <p><strong>Preparation Time:</strong> {recipe.prep_time} minutes</p>
+                <p><strong>Cooking Time:</strong> {recipe.cook_time} minutes</p>
+                
                 <p><strong>Ingredients:</strong></p>
                 <pre style={{ background: '#f1f1f1', padding: '1rem', borderRadius: '6px' }}>
-                    {recipe.ingredients}
+                    {recipe.ingredients.map((ing, idx) => 
+                        `${ing.quantity} ${ing.name}\n`
+                    )}
                 </pre>
+
                 <p><strong>Instructions:</strong></p>
                 <pre style={{ background: '#f9f9f9', padding: '1rem', borderRadius: '6px' }}>
-                    {recipe.instructions}
+                    {recipe.instructions.map((step, idx) => 
+                         `${step.step}. ${step.text}\n`
+                    )}
                 </pre>
             </div>
 

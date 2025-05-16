@@ -48,23 +48,68 @@ app.get('/api/recipes', async (req, res) => {
 app.get('/api/recipes/:id', async (req, res) => {
     try {
         const { id } = req.params;
-        const result = await pool.query('SELECT * FROM recipes WHERE recipe_id = $1', [id]);
+        const result = await pool.query(`
+           SELECT 
+                r.recipe_id,
+                r.title,
+                r.description,
+                r.image_path,
+                r.prep_time,
+                r.cook_time,
+
+                -- Subquery: ingredients
+                (
+                    SELECT JSON_AGG(
+                        JSONB_BUILD_OBJECT(
+                            'name', i.name,
+                            'quantity', ri.quantity,
+                            'number', ri.ingredient_number
+                        )
+                        ORDER BY ri.ingredient_number
+                    )
+                    FROM recipe_ingredients ri
+                    JOIN ingredients i ON ri.ingredient_id = i.ingredient_id
+                    WHERE ri.recipe_id = r.recipe_id
+                ) AS ingredients,
+
+                -- Subquery: instructions
+                (
+                    SELECT JSON_AGG(
+                        JSONB_BUILD_OBJECT(
+                            'step', rin.step_number,
+                            'text', rin.instruction_text
+                        )
+                        ORDER BY rin.step_number
+                    )
+                    FROM recipe_instructions rin
+                    WHERE rin.recipe_id = r.recipe_id
+                ) AS instructions
+
+            FROM recipes r
+            WHERE r.recipe_id = $1;
+        `, [id]);
 
         if (result.rows.length === 0) {
             return res.status(404).json({ message: 'Recipe not found' });
         }
 
+        const row = result.rows[0];
+
         res.json({
-            id: result.rows[0].recipe_id,
-            title: result.rows[0].title,
-            ingredients: result.rows[0].ingredients,
-            instructions: result.rows[0].instructions,
-            image: result.rows[0].image,
+            id: row.recipe_id,
+            title: row.title,
+            description: row.description,
+            image: row.image_path,
+            ingredients: row.ingredients,
+            instructions: row.instructions,
+            prep_time: row.prep_time,
+            cook_time: row.cook_time
         });
 
-    } catch (err) {
-        res.status(500).json({ message: 'Error fetching recipe' });
-    }
+            } catch (err) {
+                console.error('Error fetching recipe:', err);
+                res.status(500).json({ message: 'Error fetching recipe' });
+            }
 });
 // PUT Update recipe with file upload
 app.put('/api/recipes/:id', upload.single('image'), async (req, res) => {
