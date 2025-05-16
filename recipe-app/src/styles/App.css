@@ -31,29 +31,40 @@
 
   }
 
+
+  .hero-content {
+  display: flex;
+  margin-bottom: 30px;
+  align-items: center;
+}
+
 /* Left column welcome text */
 .welcome-section {
   
-   
-    max-width: 600px;
-   
-    margin-bottom: 0 20px; 
+   padding-right: 0;
+ 
+    text-align: center;
 }
 
 
 
 .welcome-section .title {
+    margin-top: 50px;
     font-size: 2.5rem;
     color: #5b8e7d;
     margin-bottom: 16px;
-    font-weight: 700;
+    font-weight: 400;
+    font-family: Arial, sans-serif;
+      padding-right: 0;
+    text-align: center;
 }
 
 .subheading {
+    font-family: Arial, sans-serif;
     font-size: 1.25rem;
     color: #4a5759;
-    margin-bottom: 32px;
-    line-height: 1.6;
+    margin-bottom: 0px;
+    line-height: 1.5;
 }
 
 
@@ -85,11 +96,8 @@
 
 /*right column image container */
 .salad-image{
-    width: 600px;
-    height: 350px;
-    border-radius: 8px;
-    overflow: hidden;
-    margin: 0 20px;
+flex: 1;
+max-width: 90%;
 }  
 
 /* image styling */
@@ -99,6 +107,76 @@ height: 100%;
 object-fit: cover;
 border-radius: 8px;
 }
+
+
+/* filter styling */
+.filter-sidebar {
+  width: 250px;
+  background-color: #f8f7f2;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-right: 20px;
+  align-self: flex-start;
+   font-family: Arial, sans-serif;
+}
+
+.filter-title {
+  font-size: 1.2rem;
+  color: #5b8e7d;
+  margin-bottom: 15px;
+
+}
+
+.filter-category {
+  margin-bottom: 15px;
+}
+
+.filter-label {
+  font-size: 1rem;
+  color: #4a5759;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+  cursor: pointer;
+   font-size: 14px;
+}
+
+.filter-option input {
+  margin-right: 8px;
+}
+
+.filter-option span {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.reset-btn {
+  background-color: #8cb369;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.reset-btn:hover {
+  background-color: #7a9e59;
+}
+
+.content-section {
+  flex: 1;
+  min-width: 0;
+}
+
 
 /* Responsive Styles for Tablets*/
 @media (max-width: 900px) {
@@ -133,4 +211,12 @@ border-radius: 8px;
     .subheading {
         font-size: 1.2rem;
     }
+
+
+      .hero-content {
+    flex-direction: column;
+  }
+
+ 
+ 
 }
