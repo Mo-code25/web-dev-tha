@@ -85,13 +85,15 @@ function HomePage() {
             </div>
 
             <div className="content-section">
-                <div className="welcome-section">
-                    <h2 className="title">Welcome to GreenFork! </h2>
-                    <h3 className="subheading">Find sustainable recipes to nourish yourself and the planet.</h3>  
-                    <button className="explore-btn">Explore Recipes</button>
+                <div className="hero-content">
+                    <div className="welcome-section">
+                        <h2 className="title">Welcome to GreenFork! </h2>
+                        <h3 className="subheading">Find sustainable recipes to nourish yourself and the planet.</h3>  
+                    </div> 
                 </div>
+
                 <div className="salad-image">
-                    <img src="/salad.jpg" alt="Salad" className='salad-img' />
+                    <img src="/salad.jpg" alt="Salad" className="salad-img" />
                 </div>
 
                 <div className="recipe-grid">
