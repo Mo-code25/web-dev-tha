@@ -2,242 +2,146 @@
 
 /* Page background with light green gradient and transparency */
 .home-page {
-    background: linear-gradient(135deg, rgba(144, 238, 144, 0.7), rgba(144, 238, 144, 0.4)); /* Light green with transparency */
-    padding: 2rem;
-    font-family: 'Arial', sans-serif;
-    color: #333;
-    min-height: 100vh; /* Ensures the page covers full height */
+  font-family: "Comfortaa", sans-serif;
+  color: #333;
+  background-color: #f8f7f2;
 }
 
-
-/* hero section with photo */
+/* Hero section with photo */
 .hero {
-    background-color: #f8f7f2;
-    padding: 60px 0;
-    display: flex;
-    justify-content: center; 
-  
-  }
-
-
-
-  .hero-container {
-    max-width: 1240px;
-  width: 100%;
-  padding: 0 20px; 
+  background-color: #f8f7f2;
+  padding: 60px 0;
   display: flex;
-  flex-wrap: wrap; 
-  justify-content: center; 
+  justify-content: center;
+}
 
-  }
-
-/* Left column welcome text */
-
-/* hero section with photo */
-.hero {
-    background-color: #f8f7f2;
-    padding: 60px 0;
-    display: flex;
-    justify-content: center; 
-  
-  }
-
-
-
-  .hero-container {
-    max-width: 1240px;
+.hero-container {
+  max-width: 1240px;
   width: 100%;
-  padding: 0 20px; 
+  padding: 0 20px;
   display: flex;
-  flex-wrap: wrap; 
-  justify-content: center; 
+  flex-wrap: wrap;
+  justify-content: center;
+}
 
-  }
-
-
-  .hero-content {
+.hero-content {
   display: flex;
   margin-bottom: 30px;
   align-items: center;
+  width: 100%;
 }
 
 /* Left column welcome text */
 .welcome-section {
-  
-   padding-right: 0;
- 
-    text-align: center;
+  text-align: center;
+  width: 100%;
 }
 
-
-
 .welcome-section .title {
-    margin-top: 50px;
-  
-   
-    max-width: 600px;
-   
-    margin-bottom: 0 20px; 
-}
-
-
-
-.welcome-section .title {
-    font-size: 2.5rem;
-    color: #5b8e7d;
-    margin-bottom: 16px;
-    font-weight: 700;
-    color: #5b8e7d;
-    margin-bottom: 16px;
-    font-weight: 400;
-    font-family: Arial, sans-serif;
-      padding-right: 0;
-    text-align: center;
+  margin-top: 20px;
+  font-size: 2.5rem;
+  color: #5b8e7d;
+  margin-bottom: 16px;
+  font-weight: 700;
+  font-family: "Comfortaa", sans-serif;
+  text-align: center;
 }
 
 .subheading {
-    font-family: Arial, sans-serif;
-    font-size: 1.25rem;
-    color: #4a5759;
-    margin-bottom: 0px;
-    line-height: 1.5;
-    font-size: 1.25rem;
-    color: #4a5759;
-    margin-bottom: 32px;
-    line-height: 1.6;
+  font-family: "Comfortaa", sans-serif;
+  font-size: 1.25rem;
+  color: #4a5759;
+  margin-bottom: 32px;
+  line-height: 1.6;
 }
 
-
-
-
-
-
-
-/* Recipe Grid */
-.recipe-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-    justify-items: center;
+/* Salad image container */
+.salad-image {
+  width: 100%;
+  max-width: 600px;
+  height: 350px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 auto;
 }
 
-.explore-btn{
-    background-color: #8cb369;
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 4px;
-    font-size: 1rem;
-    font-weight: 500;
-    cursor: pointer;
-}
-
-.explore-btn:hover {
-    background-color: #7a9e59;
-  }
-
-/*right column image container */
-.salad-image{
-    width: 600px;
-    height: 350px;
-    border-radius: 8px;
-    overflow: hidden;
-    margin: 0 20px;
-}  
-
-/* image styling */
+/* Image styling */
 .salad-img {
-width: 100%;
-height: 100%;
-object-fit: cover;
-border-radius: 8px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
-/* Responsive Styles for Tablets*/
-@media (max-width: 900px) {
-    .hero-container {
-      flex-direction: column; /* Stacks content vertically */
-      text-align: center; 
-    }
-    .hero-image {
-        width: 100%; /* Full width on smaller screens */
-        max-width: 500px; /* Limits maximum width */
-        height: 300px; /* Slightly reduced height */
-      }
-    }
-
-
-.explore-btn{
-    background-color: #8cb369;
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 4px;
-    font-size: 1rem;
-    font-weight: 500;
-    cursor: pointer;
+/* Recipes Section */
+.recipes-section {
+  padding: 60px 0;
+  background-color: #fff;
 }
 
-.explore-btn:hover {
-    background-color: #7a9e59;
-  }
-
-/*right column image container */
-.salad-image{
-flex: 1;
-max-width: 90%;
-}  
-
-/* image styling */
-.salad-img {
-width: 100%;
-height: 100%;
-object-fit: cover;
-border-radius: 8px;
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
+.section-title {
+  font-size: 2rem;
+  color: #5b8e7d;
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
 
-/* filter styling */
+/* Recipes container with sidebar and grid */
+.recipes-container {
+  display: flex;
+  gap: 30px;
+}
+
+/* Filter Sidebar */
 .filter-sidebar {
   width: 250px;
+  flex-shrink: 0;
   background-color: #f8f7f2;
   padding: 20px;
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  margin-right: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   align-self: flex-start;
-   font-family: Arial, sans-serif;
+  position: sticky;
+  top: 20px;
 }
 
 .filter-title {
   font-size: 1.2rem;
   color: #5b8e7d;
-  margin-bottom: 15px;
-
+  margin-bottom: 20px;
+  font-weight: 600;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e0e0e0;
 }
 
 .filter-category {
-  margin-bottom: 15px;
+  margin-bottom: 20px;
 }
 
 .filter-label {
   font-size: 1rem;
   color: #4a5759;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   font-weight: 500;
 }
 
 .filter-option {
   display: flex;
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   cursor: pointer;
-   font-size: 14px;
 }
 
 .filter-option input {
-  margin-right: 8px;
+  margin-right: 10px;
+  cursor: pointer;
 }
 
 .filter-option span {
@@ -246,66 +150,102 @@ border-radius: 8px;
 }
 
 .reset-btn {
+  width: 100%;
+  padding: 8px 0;
   background-color: #8cb369;
   color: white;
   border: none;
-  padding: 8px 16px;
   border-radius: 4px;
-  cursor: pointer;
   font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
   margin-top: 10px;
-  width: 100%;
 }
 
 .reset-btn:hover {
   background-color: #7a9e59;
 }
 
-.content-section {
+/* Recipe Content */
+.recipe-content {
   flex: 1;
-  min-width: 0;
 }
 
-
-/* Responsive Styles for Tablets*/
-@media (max-width: 900px) {
-    .hero-container {
-      flex-direction: column; /* Stacks content vertically */
-      text-align: center; 
-    }
-    .hero-image {
-        width: 100%; /* Full width on smaller screens */
-        max-width: 500px; /* Limits maximum width */
-        height: 300px; /* Slightly reduced height */
-      }
-    }
-
+/* Recipe Grid */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 25px;
+}
 
 /* Recipe Card Hover Effect */
 .recipe-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 .recipe-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Explore button */
+.explore-btn {
+  background-color: #8cb369;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.explore-btn:hover {
+  background-color: #7a9e59;
 }
 
 /* Add media queries to ensure it looks great on smaller screens */
-@media (max-width: 768px) {
-    .title {
-        font-size: 2rem;
-    }
-
-    .subheading {
-        font-size: 1.2rem;
-    }
-
-
-      .hero-content {
+@media (max-width: 900px) {
+  .recipes-container {
     flex-direction: column;
   }
 
- 
- 
+  .filter-sidebar {
+    width: 100%;
+    position: static;
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .subheading {
+    font-size: 1.1rem;
+  }
+
+  .hero-content {
+    flex-direction: column;
+  }
+
+  .salad-image {
+    height: 250px;
+  }
+
+  .recipe-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .recipe-grid {
+    grid-template-columns: 1fr;
+  }
 }

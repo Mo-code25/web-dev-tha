@@ -6,7 +6,7 @@ import RecipeListPage from './pages/RecipeListPage';
 import RecipeDetailPage from './pages/RecipeDetailPage';
 import AddRecipePage from './pages/AddRecipePage';
 import EditRecipePage from './pages/EditRecipePage';
-
+import Footer  from './components/Footer';
 function App() {
     return (
         <Router>
@@ -19,6 +19,7 @@ function App() {
                 <Route path="/add" element={<AddRecipePage />} />
                 <Route path="/edit/:id" element={<EditRecipePage />} />
             </Routes>
+            <Footer />
         </Router>
     );
 }

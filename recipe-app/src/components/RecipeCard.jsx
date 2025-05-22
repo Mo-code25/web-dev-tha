@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom'; // Import Link for navigation
+import "./RecipeCard.css"
 
 interface Recipe {
   id: number;
@@ -16,51 +17,45 @@ interface RecipeCardProps {
 
 const RecipeCard: React.FC<RecipeCardProps> = ({ recipe, onDelete, onDuplicate }) => {
   return (
-    <div
-      style={{
-        border: '1px solid #ddd',
-        borderRadius: '8px',
-        padding: '1rem',
-        backgroundColor: '#f9f9f9',
-        boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-      }}
-    >
+    <div className="recipe-card">
+        <div className="recipe-image-container">
+    
       <img
-        src={recipe.image ? `http://localhost:9000${recipe.image}` : 'https://via.placeholder.com/250'}
+        src={recipe.image ? `http://localhost:9000${recipe.image}` : '/placeholder.png'}
         alt={recipe.title}
-        style={{
-          width: '100%',
-          height: '150px',
-          objectFit: 'cover',
-          borderRadius: '6px',
-        }}
+        className="recipe-image"
+       
       />
-      <h3 style={{ marginTop: '0.5rem' }}>{recipe.title}</h3>
-      <p style={{ fontSize: '0.9rem', color: '#555' }}>{recipe.description}</p>
-      <div style={{ marginTop: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+<Link to="/favorites" className="favorite-button" title="Add to favorites">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="heart-icon"
+          >
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </Link>
+      </div>
+
+      <h3 className="recipe-title">{recipe.title}</h3>
+      <p className="recipe-description">{recipe.description}</p>
+      <div className="recipe-actions">
         <button
           onClick={() => onDelete(recipe.id)}
-          style={{
-            backgroundColor: '#dc3545',
-            color: '#fff',
-            border: 'none',
-            padding: '0.4rem 0.8rem',
-            borderRadius: '4px',
-            cursor: 'pointer',
-          }}
+          className="recipe-button delete-button"
         >
           Delete
         </button>
         <button
           onClick={() => onDuplicate(recipe.id)}
-          style={{
-            backgroundColor: '#ffc107',
-            color: '#000',
-            border: 'none',
-            padding: '0.4rem 0.8rem',
-            borderRadius: '4px',
-            cursor: 'pointer',
-          }}
+          className="recipe-button duplicate-button"
         >
           Duplicate
         </button>
@@ -68,14 +63,7 @@ const RecipeCard: React.FC<RecipeCardProps> = ({ recipe, onDelete, onDuplicate }
         {/* View Button */}
         <Link
           to={`/recipes/${recipe.id}`} // Link to RecipeDetailPage
-          style={{
-            backgroundColor: '#17a2b8',
-            color: '#fff',
-            padding: '0.4rem 0.8rem',
-            borderRadius: '4px',
-            textDecoration: 'none',
-            cursor: 'pointer',
-          }}
+        className="recipe-button view-button"
         >
           View
         </Link>
@@ -83,14 +71,7 @@ const RecipeCard: React.FC<RecipeCardProps> = ({ recipe, onDelete, onDuplicate }
         {/* Edit Button */}
         <Link
           to={`/edit/${recipe.id}`} // Link to EditRecipePage
-          style={{
-            backgroundColor: '#007bff',
-            color: '#fff',
-            padding: '0.4rem 0.8rem',
-            borderRadius: '4px',
-            textDecoration: 'none',
-            cursor: 'pointer',
-          }}
+           className="recipe-button edit-button"
         >
           Edit
         </Link>
