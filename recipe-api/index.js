@@ -32,9 +32,11 @@ app.get('/api/recipes', async (req, res) => {
         const recipes = result.rows.map((r) => ({
             id: r.recipe_id,
             title: r.title,
-            ingredients: r.ingredients,
-            instructions: r.instructions,
-            image: r.image,
+            description: r.description,
+            image: r.image_path,
+            servings: r.servings,
+            prep_time: r.prep_time,
+            cook_time: r.cook_time,
         }));
 
         res.json(recipes);
@@ -114,13 +116,13 @@ app.get('/api/recipes/:id', async (req, res) => {
 // PUT Update recipe with file upload
 app.put('/api/recipes/:id', upload.single('image'), async (req, res) => {
     const { id } = req.params;
-    const { title, ingredients, instructions } = req.body;
+    const { title, description, servings } = req.body;
     const imagePath = req.file ? `/uploads/${req.file.filename}` : null;
 
     try {
         const result = await pool.query(
-            'UPDATE recipes SET title = $1, ingredients = $2, instructions = $3, image = $4 WHERE id = $5 RETURNING *',
-            [title, ingredients, instructions, imagePath, id]
+            'UPDATE recipes SET title = $1, description = $2, image = $3, servings = $4 WHERE id = $5 RETURNING *',
+            [title, description, imagePath, servings, id]
         );
 
         if (result.rows.length === 0) {
@@ -135,12 +137,12 @@ app.put('/api/recipes/:id', upload.single('image'), async (req, res) => {
 });
 // POST Add recipe with file upload
 app.post('/api/recipes', upload.single('image'), async (req, res) => {
-    const { title, ingredients, instructions } = req.body;
+    const { title, description, servings } = req.body;
     const imagePath = req.file ? `/uploads/${req.file.filename}` : null;
 
     try {
         const result = await pool.query(
-            'INSERT INTO recipes (title, ingredients, instructions, image) VALUES ($1, $2, $3, $4) RETURNING *',
+            'INSERT INTO recipes (title, description, servings, image) VALUES ($1, $2, $3, $4) RETURNING *',
             [title, ingredients, instructions, imagePath]
         );
         res.status(201).json(result.rows[0]);
@@ -158,15 +160,15 @@ app.delete('/api/recipes/:id', async (req, res) => {
 
     try {
         // Fetch image path before deleting the row
-        const result = await pool.query('SELECT image FROM recipes WHERE id = $1', [id]);
+        const result = await pool.query('SELECT image_path FROM recipes WHERE recipe_id = $1', [id]);
         if (result.rows.length === 0) {
             return res.status(404).json({ message: 'Recipe not found' });
         }
 
-        const imagePath = result.rows[0].image;
+        const imagePath = result.rows[0].image_path;
         
         // Delete the recipe
-        await pool.query('DELETE FROM recipes WHERE id = $1', [id]);
+        await pool.query('DELETE FROM recipes WHERE recipe_id = $1', [id]);
 
         // Optionally delete image from disk
         if (imagePath) {
@@ -192,7 +194,7 @@ app.post('/api/recipes/:id/duplicate', async (req, res) => {
     const { id } = req.params;
 
     try {
-        const original = await pool.query('SELECT * FROM recipes WHERE id = $1', [id]);
+        const original = await pool.query('SELECT * FROM recipes WHERE recipe_id = $1', [id]);
 
         if (original.rows.length === 0) {
             return res.status(404).json({ message: 'Original recipe not found' });
@@ -201,8 +203,8 @@ app.post('/api/recipes/:id/duplicate', async (req, res) => {
         const recipe = original.rows[0];
 
         const duplicate = await pool.query(
-            'INSERT INTO recipes (title, ingredients, instructions, image) VALUES ($1, $2, $3, $4) RETURNING *',
-            [`${recipe.title} (Copy)`, recipe.ingredients, recipe.instructions, recipe.image]
+            'INSERT INTO recipes (title, description, servings, image_path) VALUES ($1, $2, $3, $4) RETURNING *',
+            [`${recipe.title} (Copy)`, recipe.description, recipe.servings, recipe.image]
         );
 
         res.status(201).json(duplicate.rows[0]);
