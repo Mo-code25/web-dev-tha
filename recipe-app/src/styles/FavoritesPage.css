@@ -1,0 +1,33 @@
+.favorites-page {
+  font-family: "Comfortaa", sans-serif;
+  color: #333;
+  background-color: #f8f7f2;
+  min-height: 60vh;
+}
+
+.favorites-section {
+  padding: 60px 0;
+  background-color: #fff;
+}
+
+.favorites-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  background-color: #f8f7f2;
+  border-radius: 8px;
+}
+
+.favorites-text {
+  color: #4a5759;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.favorites-text:last-child {
+  margin-bottom: 0;
+  font-weight: 500;
+  color: #8cb369;
+}
