@@ -100,7 +100,7 @@ function EditRecipePage() {
                         onChange={handleChange}
                         rows="4"
                         className="textarea"
-                        required
+                        
                     />
                 </div>
 

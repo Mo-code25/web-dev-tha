@@ -46,6 +46,8 @@ const RecipeCard: React.FC<RecipeCardProps> = ({ recipe, onDelete, onDuplicate }
 
       <h3 className="recipe-title">{recipe.title}</h3>
       <p className="recipe-description">{recipe.description}</p>
+      <p><strong>Prep Time:</strong> {recipe.prep_time} minutes</p>
+<p><strong>Cook Time:</strong> {recipe.cook_time} minutes</p>
       <div className="recipe-actions">
         <button
           onClick={() => onDelete(recipe.id)}
