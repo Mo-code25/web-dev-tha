@@ -26,7 +26,7 @@ const RecipeCard: React.FC<RecipeCardProps> = ({ recipe, onDelete, onDuplicate }
       }}
     >
       <img
-        src={recipe.image ? `http://localhost:9000${recipe.image}` : 'https://via.placeholder.com/250'}
+        src={recipe.image ? `http://localhost:9000${recipe.image}` : '/placeholder.png'}
         alt={recipe.title}
         style={{
           width: '100%',
