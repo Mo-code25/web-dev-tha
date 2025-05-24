@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';  // Add Link here
+import { useParams, Link } from 'react-router-dom';
 import { fetchRecipe } from '../api/recipes';
 
 function RecipeDetailPage() {
@@ -30,11 +30,26 @@ function RecipeDetailPage() {
 
             {/* Image preview */}
             <img
-                //src={recipe.image ? `http://localhost:9000${recipe.image}` : 'https://via.placeholder.com/300'}
-                src={"/salad.jpg"}
-                alt={recipe.title}
-                style={{ width: '300px', height: '300px', objectFit: 'cover', borderRadius: '8px', marginBottom: '1rem' }}
-            />
+    src={
+        recipe.image
+            ? recipe.image.startsWith('http')
+                ? recipe.image
+                : `http://localhost:9000${recipe.image.startsWith('/') ? recipe.image : '/' + recipe.image}`
+            : '/placeholder.png'
+    }
+    alt={recipe.title}
+    style={{
+        width: '300px',
+        height: '300px',
+        objectFit: 'cover',
+        borderRadius: '8px',
+        marginBottom: '1rem'
+    }}
+    onError={(e) => {
+        e.target.onerror = null;
+        e.target.src = '/placeholder.png';
+    }}
+/>
 
             {/* Recipe details */}
             <div style={{ lineHeight: '1.6', maxWidth: '600px' }}>
@@ -45,16 +60,16 @@ function RecipeDetailPage() {
                 
                 <p><strong>Ingredients:</strong></p>
                 <pre style={{ background: '#f1f1f1', padding: '1rem', borderRadius: '6px' }}>
-                    {recipe.ingredients.map((ing, idx) => 
-                        `${ing.quantity} ${ing.name}\n`
-                    )}
+                    {Array.isArray(recipe.ingredients) && recipe.ingredients.length > 0
+                        ? recipe.ingredients.map((ing, idx) => `${ing.quantity} ${ing.name}\n`)
+                        : 'No ingredients found.'}
                 </pre>
 
                 <p><strong>Instructions:</strong></p>
                 <pre style={{ background: '#f9f9f9', padding: '1rem', borderRadius: '6px' }}>
-                    {recipe.instructions.map((step, idx) => 
-                         `${step.step}. ${step.text}\n`
-                    )}
+                    {Array.isArray(recipe.instructions) && recipe.instructions.length > 0
+                        ? recipe.instructions.map((step, idx) => `${step.step}. ${step.text}\n`)
+                        : 'No instructions found.'}
                 </pre>
             </div>
 

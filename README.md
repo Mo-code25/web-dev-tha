@@ -46,6 +46,7 @@ docker-compose up
 ```
 
 This will:
+
 - Start a PostgreSQL container
 - Create the `recipes` database
 - Run `init.sql` to create and populate the `recipes` table
@@ -129,3 +130,7 @@ VALUES ('Pasta', 'Noodles, Tomato Sauce', 'Boil pasta and add sauce');
 - Dockerized DB setup
 
 ---
+
+#to insert tables
+
+docker exec -i web-dev-tha-db-1 psql -U postgres -d recipes < init.sql
