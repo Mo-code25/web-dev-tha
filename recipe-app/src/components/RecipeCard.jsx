@@ -1,32 +1,54 @@
-import React from 'react';
-import { Link } from 'react-router-dom'; // Import Link for navigation
-import "./RecipeCard.css"
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import './RecipeCard.css';
 
-interface Recipe {
-  id: number;
-  title: string;
-  description: string;
-  image?: string;
-}
+const RecipeCard = ({ recipe, onDelete, onDuplicate }) => {
+  const [copied, setCopied] = useState(false);
 
-interface RecipeCardProps {
-  recipe: Recipe;
-  onDelete: (id: number) => void;
-  onDuplicate: (id: number) => void;
-}
+  const handleShare = () => {
+    const recipeUrl = `${window.location.origin}/recipes/${recipe.id}`;
+    navigator.clipboard.writeText(recipeUrl)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1500); // Reset copied after 1.5s
+      })
+      .catch(err => {
+        console.error('Failed to copy URL:', err);
+      });
+  };
 
-const RecipeCard: React.FC<RecipeCardProps> = ({ recipe, onDelete, onDuplicate }) => {
   return (
     <div className="recipe-card">
-        <div className="recipe-image-container">
-    
-      <img
-        src={recipe.image ? `http://localhost:9000${recipe.image}` : '/placeholder.png'}
-        alt={recipe.title}
-        className="recipe-image"
-       
-      />
-<Link to="/favorites" className="favorite-button" title="Add to favorites">
+      <div className="recipe-image-container">
+        <img
+          src={recipe.image ? `http://localhost:9000${recipe.image}` : '/placeholder.png'}
+          alt={recipe.title}
+          className="recipe-image"
+        />
+
+        {/* Share Icon */}
+        <button
+          onClick={handleShare}
+          title="Share Recipe"
+          className="icon-button share-button"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="black"
+          >
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" stroke="black" strokeWidth="2" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" stroke="black" strokeWidth="2" />
+          </svg>
+        </button>
+
+        {/* Favorite Icon */}
+        <Link to="/favorites" className="favorite-button" title="Add to favorites">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -42,12 +64,15 @@ const RecipeCard: React.FC<RecipeCardProps> = ({ recipe, onDelete, onDuplicate }
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
         </Link>
+
+        {/* Optional Copy Tooltip */}
+        {copied && <span className="copy-tooltip">Link copied!</span>}
       </div>
 
       <h3 className="recipe-title">{recipe.title}</h3>
       <p className="recipe-description">{recipe.description}</p>
       <p><strong>Prep Time:</strong> {recipe.prep_time} minutes</p>
-<p><strong>Cook Time:</strong> {recipe.cook_time} minutes</p>
+      <p><strong>Cook Time:</strong> {recipe.cook_time} minutes</p>
       <div className="recipe-actions">
         <button
           onClick={() => onDelete(recipe.id)}
@@ -61,19 +86,15 @@ const RecipeCard: React.FC<RecipeCardProps> = ({ recipe, onDelete, onDuplicate }
         >
           Duplicate
         </button>
-
-        {/* View Button */}
         <Link
-          to={`/recipes/${recipe.id}`} // Link to RecipeDetailPage
-        className="recipe-button view-button"
+          to={`/recipes/${recipe.id}`}
+          className="recipe-button view-button"
         >
           View
         </Link>
-
-        {/* Edit Button */}
         <Link
-          to={`/edit/${recipe.id}`} // Link to EditRecipePage
-           className="recipe-button edit-button"
+          to={`/edit/${recipe.id}`}
+          className="recipe-button edit-button"
         >
           Edit
         </Link>

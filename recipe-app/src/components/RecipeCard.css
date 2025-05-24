@@ -156,3 +156,53 @@
     height: 150px;
   }
 }
+
+.share-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.share-icon {
+  color: #555;
+  transition: color 0.2s;
+}
+
+.share-icon:hover {
+  color: #007bff;
+}
+
+.copy-tooltip {
+  position: absolute;
+  top: 8px;
+  right: 40px;
+  background-color: #222;
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  z-index: 10;
+}
+.icon-button.share-button {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 1;
+}
+
+.copy-tooltip {
+  position: absolute;
+  top: 35px;
+  left: 10px;
+  background-color: #000;
+  color: white;
+  padding: 3px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  z-index: 2;
+}
