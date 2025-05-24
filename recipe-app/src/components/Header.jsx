@@ -1,16 +1,20 @@
 "use client"
 
 import { useState } from "react"
-import { NavLink } from "react-router-dom"
+import { NavLink, useNavigate } from "react-router-dom"
 import "./Header.css"
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
+  const navigate = useNavigate()
 
   const handleSearch = (e) => {
+    
     e.preventDefault()
-    alert(searchQuery + " result")
+    if (searchQuery.trim() !== "") {
+      navigate(`/search?query=${encodeURIComponent(searchQuery.trim())}`) 
+    }
   }
 
   return (

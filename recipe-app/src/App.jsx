@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import HomePage from './pages/HomePage';
@@ -6,24 +6,35 @@ import RecipeListPage from './pages/RecipeListPage';
 import RecipeDetailPage from './pages/RecipeDetailPage';
 import AddRecipePage from './pages/AddRecipePage'; 
 import EditRecipePage from './pages/EditRecipePage';
-import Footer  from './components/Footer';
+import Footer from './components/Footer';
 import FavoritesPage from './pages/FavoritesPage';
+import SearchResults from './pages/SearchResults';
+import { fetchRecipes } from './api/recipes'; // ✅ Named import
+
 function App() {
-    return (
-        <Router>
-            <Header />
-            <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/recipes" element={<RecipeListPage />} />
-                {/* Use numeric ID here instead of slug */}
-                <Route path="/recipes/:id" element={<RecipeDetailPage />} />
-                <Route path="/add" element={<AddRecipePage />} />
-                <Route path="/edit/:id" element={<EditRecipePage />} />
-                 <Route path="/favorites" element={<FavoritesPage/>} />
-            </Routes>
-            <Footer />
-        </Router>
-    );
+  const [recipes, setRecipes] = useState([]);
+
+  useEffect(() => {
+    fetchRecipes().then((data) => {
+      setRecipes(data);
+    });
+  }, []);
+
+  return (
+    <Router>
+      <Header />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/recipes" element={<RecipeListPage />} />
+        <Route path="/recipes/:id" element={<RecipeDetailPage />} />
+        <Route path="/add" element={<AddRecipePage />} />
+        <Route path="/edit/:id" element={<EditRecipePage />} />
+        <Route path="/favorites" element={<FavoritesPage />} />
+        <Route path="/search" element={<SearchResults allRecipes={recipes} />} />
+      </Routes>
+      <Footer />
+    </Router>
+  );
 }
 
 export default App;
