@@ -3,17 +3,21 @@
 import { useState } from "react"
 import { NavLink, useNavigate } from "react-router-dom"
 import "./Header.css"
+import { useAdminAuth } from "../context/AdminAuthContext"
+import AdminLoginModal from "./AdminLoginModal"
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
+  const [loginModalOpen, setLoginModalOpen] = useState(false)
   const navigate = useNavigate()
 
+  const { auth, logout } = useAdminAuth()
+
   const handleSearch = (e) => {
-    
     e.preventDefault()
     if (searchQuery.trim() !== "") {
-      navigate(`/search?query=${encodeURIComponent(searchQuery.trim())}`) 
+      navigate(`/search?query=${encodeURIComponent(searchQuery.trim())}`)
     }
   }
 
@@ -46,7 +50,7 @@ function Header() {
           </div>
         </div>
 
-        {/* Right section - Navigation */}
+        {/* Right section - Navigation + Admin */}
         <div className="nav-section">
           <nav className={`main-nav ${menuOpen ? "open" : ""}`}>
             <ul className="nav-list">
@@ -71,8 +75,31 @@ function Header() {
           <button className="burger" onClick={() => setMenuOpen(!menuOpen)}>
             ☰
           </button>
+
+          <div className="admin-controls">
+            {!auth ? (
+              <button
+                className="admin-login-btn"
+                onClick={() => setLoginModalOpen(true)}
+              >
+                Admin
+              </button>
+            ) : (
+              <>
+                <span className="admin-welcome">{auth.username}</span>
+                <button className="admin-logout-btn" onClick={logout}>
+                  Logout
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </div>
+
+      <AdminLoginModal
+        isOpen={loginModalOpen}
+        onClose={() => setLoginModalOpen(false)}
+      />
     </header>
   )
 }

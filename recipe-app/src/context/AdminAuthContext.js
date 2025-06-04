@@ -16,12 +16,17 @@ export const AdminAuthProvider = ({ children }) => {
     setLoading(false); // Sobald geladen
   }, []);
 
-  const login = (username, password) => {
-    const token = btoa(`${username}:${password}`);
-    const authData = { username, password, token };
-    setAuth(authData);
-    localStorage.setItem('adminAuth', JSON.stringify(authData));
-  };
+  const login = async (username, password) => {
+  if (username === "admin" && password === "admin123") {
+    const user = { username };
+    localStorage.setItem("adminUser", JSON.stringify(user));
+    setAuth(user);
+    return user;
+  } else {
+    throw new Error("Falsche Zugangsdaten");
+  }
+};
+
 
   const logout = () => {
     setAuth(null);
