@@ -3,9 +3,16 @@ const cors = require('cors');
 const multer = require('multer');
 const path = require('path');
 const pool = require('./db');
+const basicAuth = require('express-basic-auth')
 
 const app = express();
 const PORT = 9000;
+
+const adminAuth = basicAuth({
+    users: { 'admin': 'supersecretpassword' }, //  change to something secure
+    challenge: true, // shows browser login prompt if used directly
+    unauthorizedResponse: 'Unauthorized',
+});
 
 app.use(cors());
 app.use(express.json());
@@ -114,7 +121,7 @@ app.get('/api/recipes/:id', async (req, res) => {
             }
 });
 // PUT Update recipe with file upload
-app.put('/api/recipes/:id', upload.single('image'), async (req, res) => {
+app.put('/api/recipes/:id', adminAuth, upload.single('image'), async (req, res) => {
     const { id } = req.params;
     const { title, description, servings } = req.body;
     const imagePath = req.file ? `/uploads/${req.file.filename}` : null;
@@ -136,7 +143,7 @@ app.put('/api/recipes/:id', upload.single('image'), async (req, res) => {
     }
 });
 // POST Add recipe with file upload
-app.post('/api/recipes', upload.single('image'), async (req, res) => {
+app.post('/api/recipes', adminAuth, upload.single('image'), async (req, res) => {
     const { title, description, servings } = req.body;
     const imagePath = req.file ? `/uploads/${req.file.filename}` : null;
 
@@ -155,7 +162,7 @@ app.post('/api/recipes', upload.single('image'), async (req, res) => {
 const fs = require('fs');
 
 // DELETE recipe by ID
-app.delete('/api/recipes/:id', async (req, res) => {
+app.delete('/api/recipes/:id',adminAuth, async (req, res) => {
     const { id } = req.params;
 
     try {
@@ -190,7 +197,7 @@ app.delete('/api/recipes/:id', async (req, res) => {
 
 
 
-app.post('/api/recipes/:id/duplicate', async (req, res) => {
+app.post('/api/recipes/:id/duplicate', adminAuth, async (req, res) => {
     const { id } = req.params;
 
     try {

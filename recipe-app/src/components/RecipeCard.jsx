@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './RecipeCard.css';
+import { useAdminAuth } from '../context/AdminAuthContext';
+
 
 const RecipeCard = ({ recipe, onDelete, onDuplicate }) => {
   const [copied, setCopied] = useState(false);
   const navigate = useNavigate();
+  const { auth } = useAdminAuth();
+
 
   const handleShare = (e) => {
     e.stopPropagation(); // Prevent click from bubbling to card
@@ -76,18 +80,6 @@ const RecipeCard = ({ recipe, onDelete, onDuplicate }) => {
       <p><strong>Cook Time:</strong> {recipe.cook_time} minutes</p>
 
       <div className="recipe-actions">
-        <button
-          className="recipe-button delete-button"
-          onClick={(e) => handleButtonClick(e, () => onDelete(recipe.id))}
-        >
-          Delete
-        </button>
-        <button
-          className="recipe-button duplicate-button"
-          onClick={(e) => handleButtonClick(e, () => onDuplicate(recipe.id))}
-        >
-          Duplicate
-        </button>
         <Link
           to={`/recipes/${recipe.id}`}
           className="recipe-button view-button"
@@ -95,13 +87,30 @@ const RecipeCard = ({ recipe, onDelete, onDuplicate }) => {
         >
           View
         </Link>
-        <Link
-          to={`/edit/${recipe.id}`}
-          className="recipe-button edit-button"
-          onClick={(e) => e.stopPropagation()}
-        >
-          Edit
-        </Link>
+
+        {auth && (
+          <>
+            <button
+              className="recipe-button delete-button"
+              onClick={(e) => handleButtonClick(e, () => onDelete(recipe.id))}
+            >
+              Delete
+            </button>
+            <button
+              className="recipe-button duplicate-button"
+              onClick={(e) => handleButtonClick(e, () => onDuplicate(recipe.id))}
+            >
+              Duplicate
+            </button>
+            <Link
+              to={`/edit/${recipe.id}`}
+              className="recipe-button edit-button"
+              onClick={(e) => e.stopPropagation()}
+            >
+              Edit
+            </Link>
+          </>
+        )}
       </div>
     </div>
   );

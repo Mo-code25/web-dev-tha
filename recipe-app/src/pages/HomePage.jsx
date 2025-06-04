@@ -24,6 +24,25 @@ function HomePage() {
       })
   }, [])
 
+  const handleCheckboxChange = (category, value) => {
+    setFilters((prev) => {
+      const isSelected = prev[category].includes(value)
+      return {
+        ...prev,
+        [category]: isSelected ? prev[category].filter((item) => item !== value) : [...prev[category], value],
+      }
+    })
+  }
+
+  const resetFilters = () => {
+    setFilters({
+      diet: [],
+      allergies: [],
+      cuisine: [],
+      types: [],
+    })
+  }
+
 
   return (
     <div className="home-page">
@@ -101,6 +120,20 @@ function HomePage() {
           </div>
         </div>
       </section>
+    </div>
+  )
+}
+
+function FilterCategory({ title, category, options, selected, onChange }) {
+  return (
+    <div className="filter-category">
+      <h5 className={`filter-label ${category}`}>{title}</h5>
+      {options.map((option) => (
+        <label key={option} className="filter-option">
+          <input type="checkbox" checked={selected.includes(option)} onChange={() => onChange(option)} />
+          <span>{option}</span>
+        </label>
+      ))}
     </div>
   )
 }

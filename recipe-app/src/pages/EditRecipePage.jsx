@@ -119,7 +119,7 @@ function EditRecipePage() {
                 <div className="form-group">
                     <label className="label">Cook_time</label>
                     <textarea
-                        name="prep_time"
+                        name="cook_time"
                         value={recipe.cook_time}
                         onChange={handleChange}
                         rows="5"

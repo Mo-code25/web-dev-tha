@@ -20,20 +20,26 @@ export async function fetchRecipe(id) {
     return data;
 }
 
-export const deleteRecipe = async (id) => {
-    const res = await fetch(`http://localhost:9000/api/recipes/${id}`, {
-        method: 'DELETE',
-    });
+export const deleteRecipe = async (id, token) => {
+  const res = await fetch(`http://localhost:9000/api/recipes/${id}`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Basic ${token}`,
+    },
+  });
 
     if (!res.ok) {
         throw new Error('Failed to delete recipe');
     }
 };
 
-export const duplicateRecipe = async (id) => {
-    const res = await fetch(`http://localhost:9000/api/recipes/${id}/duplicate`, {
-        method: 'POST',
-    });
+export const duplicateRecipe = async (id, token) => {
+  const res = await fetch(`http://localhost:9000/api/recipes/${id}/duplicate`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Basic ${token}`,
+    },
+  });
     if (!res.ok) throw new Error('Failed to duplicate recipe');
     return res.json();
 };
