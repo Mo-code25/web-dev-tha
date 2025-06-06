@@ -356,3 +356,428 @@ INSERT INTO recipe_ingredients VALUES
 -- Recipe 44: Paella
 INSERT INTO recipe_ingredients VALUES 
 (44, 1, 10, '2 Tassen'), (44, 2, 9, '200 g'), (44, 3, 33, '200 g'), (44, 4, 11, '1 Stück'), (44, 5, 6, '3 EL'), (44, 6, 7, 'nach Geschmack');
+
+
+
+
+-- ===== INSERT ALL RECIPE INSTRUCTIONS =====
+
+-- Recipe 1: Spaghetti Bolognese
+INSERT INTO recipe_instructions VALUES 
+(1, 1, 'Spaghetti nach Packungsanweisung kochen.'),
+(1, 2, 'Zwiebel und Knoblauch klein hacken und in Olivenöl anbraten.'),
+(1, 3, 'Hackfleisch hinzufügen und krümelig braten.'),
+(1, 4, 'Tomaten hinzugeben und 20 Minuten köcheln lassen.'),
+(1, 5, 'Mit Salz und Pfeffer abschmecken und über die Spaghetti geben.');
+
+-- Recipe 2: Chicken Stir Fry
+INSERT INTO recipe_instructions VALUES 
+(2, 1, 'Hähnchenbrust in Streifen schneiden.'),
+(2, 2, 'Gemüse in mundgerechte Stücke schneiden.'),
+(2, 3, 'Öl in einer Pfanne erhitzen.'),
+(2, 4, 'Hähnchen anbraten bis es durch ist.'),
+(2, 5, 'Gemüse hinzufügen und 5 Minuten braten.'),
+(2, 6, 'Mit Salz und Pfeffer würzen und servieren.');
+
+-- Recipe 3: Pancakes
+INSERT INTO recipe_instructions VALUES 
+(3, 1, 'Mehl und Salz in einer Schüssel vermischen.'),
+(3, 2, 'Eier und Milch verrühren.'),
+(3, 3, 'Zu den trockenen Zutaten geben und glatten Teig rühren.'),
+(3, 4, 'Pfanne erhitzen und kleine Portionen des Teigs hineingeben.'),
+(3, 5, 'Von beiden Seiten goldbraun backen.');
+
+-- Recipe 4: Vegetable Curry
+INSERT INTO recipe_instructions VALUES 
+(4, 1, 'Zwiebel und Knoblauch in Öl anbraten.'),
+(4, 2, 'Gemüse hinzufügen und kurz anbraten.'),
+(4, 3, 'Tomaten und Gewürze hinzugeben.'),
+(4, 4, '20 Minuten köcheln lassen.'),
+(4, 5, 'Mit Salz und Pfeffer abschmecken.');
+
+-- Recipe 5: Fried Rice
+INSERT INTO recipe_instructions VALUES 
+(5, 1, 'Reis am Vortag kochen und abkühlen lassen.'),
+(5, 2, 'Zwiebel hacken, Ei verquirlen.'),
+(5, 3, 'Öl in der Pfanne erhitzen, Ei stocken lassen.'),
+(5, 4, 'Zwiebel und Paprika anbraten.'),
+(5, 5, 'Reis hinzufügen und alles vermischen.'),
+(5, 6, 'Mit Salz und Pfeffer würzen.');
+
+-- Recipe 6: Chocolate Chip Cookies
+INSERT INTO recipe_instructions VALUES 
+(6, 1, 'Ofen auf 180°C vorheizen.'),
+(6, 2, 'Butter und Zucker cremig rühren.'),
+(6, 3, 'Ei und Vanille unterrühren.'),
+(6, 4, 'Mehl, Backpulver und Salz vermischen und unterrühren.'),
+(6, 5, 'Schokoladenstücke unterheben.'),
+(6, 6, 'Teig portionsweise auf Backblech setzen.'),
+(6, 7, '10-12 Minuten backen bis goldbraun.');
+
+-- Recipe 7: Banana Pancakes
+INSERT INTO recipe_instructions VALUES 
+(7, 1, 'Bananen zerdrücken.'),
+(7, 2, 'Mit Eiern vermengen.'),
+(7, 3, 'Mehl und Milch hinzufügen, glatten Teig rühren.'),
+(7, 4, 'Mit Salz würzen.'),
+(7, 5, 'In heißer Pfanne kleine Pancakes backen.');
+
+-- Recipe 8: Apple Cinnamon Muffins
+INSERT INTO recipe_instructions VALUES 
+(8, 1, 'Ofen auf 180°C vorheizen.'),
+(8, 2, 'Äpfel schälen und würfeln.'),
+(8, 3, 'Mehl, Zucker, Zimt und Backpulver vermischen.'),
+(8, 4, 'Ei, Milch und Öl verrühren.'),
+(8, 5, 'Nasse und trockene Zutaten vermischen.'),
+(8, 6, 'Äpfel unterheben.'),
+(8, 7, 'In Muffinformen füllen und 20-25 Minuten backen.');
+
+-- Recipe 9: French Toast
+INSERT INTO recipe_instructions VALUES 
+(9, 1, 'Eier, Milch, Vanille und Zimt verquirlen.'),
+(9, 2, 'Brotscheiben in die Mischung tauchen.'),
+(9, 3, 'Butter in der Pfanne erhitzen.'),
+(9, 4, 'Brotscheiben von beiden Seiten goldbraun braten.'),
+(9, 5, 'Warm servieren.');
+
+-- Recipe 10: Honey Yogurt Bowl
+INSERT INTO recipe_instructions VALUES 
+(10, 1, 'Joghurt in eine Schüssel geben.'),
+(10, 2, 'Honig einrühren.'),
+(10, 3, 'Banane in Scheiben schneiden.'),
+(10, 4, 'Mit Nüssen garnieren und servieren.');
+
+-- Recipe 11: Scrambled Eggs
+INSERT INTO recipe_instructions VALUES 
+(11, 1, 'Eier mit Milch verquirlen.'),
+(11, 2, 'Mit Salz und Pfeffer würzen.'),
+(11, 3, 'Butter in der Pfanne schmelzen.'),
+(11, 4, 'Eimischung hinzugeben und bei niedriger Hitze stocken lassen.'),
+(11, 5, 'Dabei ständig rühren bis cremig.');
+
+-- Recipe 12: Omelette
+INSERT INTO recipe_instructions VALUES 
+(12, 1, 'Eier mit Salz und Pfeffer verquirlen.'),
+(12, 2, 'Butter in der Pfanne schmelzen.'),
+(12, 3, 'Eier hineingeben und stocken lassen.'),
+(12, 4, 'Käse auf eine Hälfte geben.'),
+(12, 5, 'Omelette zusammenklappen und servieren.');
+
+-- Recipe 13: Waffles
+INSERT INTO recipe_instructions VALUES 
+(13, 1, 'Mehl, Zucker, Backpulver und Salz vermischen.'),
+(13, 2, 'Eier, Milch und geschmolzene Butter verrühren.'),
+(13, 3, 'Zu den trockenen Zutaten geben und vermischen.'),
+(13, 4, 'Waffeleisen vorheizen.'),
+(13, 5, 'Teig portionsweise backen bis goldbraun.');
+
+-- Recipe 14: Smoothie Bowl
+INSERT INTO recipe_instructions VALUES 
+(14, 1, 'Banane und Apfel schälen.'),
+(14, 2, 'Mit Joghurt und Honig mixen.'),
+(14, 3, 'In eine Schüssel geben.'),
+(14, 4, 'Mit Nüssen und Früchten garnieren.');
+
+-- Recipe 15: Granola
+INSERT INTO recipe_instructions VALUES 
+(15, 1, 'Ofen auf 160°C vorheizen.'),
+(15, 2, 'Haferflocken, Nüsse und Zimt vermischen.'),
+(15, 3, 'Honig und Öl erwärmen und über die Mischung geben.'),
+(15, 4, 'Alles gut vermischen.'),
+(15, 5, 'Auf Backblech verteilen und 25-30 Minuten rösten.'),
+(15, 6, 'Gelegentlich wenden.'),
+(15, 7, 'Abkühlen lassen und Cranberries untermischen.');
+
+-- Recipe 16: Caesar Salad
+INSERT INTO recipe_instructions VALUES 
+(16, 1, 'Salat waschen und in Stücke reißen.'),
+(16, 2, 'Knoblauch pressen.'),
+(16, 3, 'Mit Parmesan und Essig vermischen.'),
+(16, 4, 'Zitrone auspressen und hinzugeben.'),
+(16, 5, 'Alles gut vermengen und servieren.');
+
+-- Recipe 17: Caprese Salad
+INSERT INTO recipe_instructions VALUES 
+(17, 1, 'Tomaten und Mozzarella in Scheiben schneiden.'),
+(17, 2, 'Abwechselnd auf Teller anrichten.'),
+(17, 3, 'Basilikumblätter dazwischen legen.'),
+(17, 4, 'Mit Olivenöl beträufeln.'),
+(17, 5, 'Mit Salz und Pfeffer würzen.');
+
+-- Recipe 18: Grilled Cheese Sandwich
+INSERT INTO recipe_instructions VALUES 
+(18, 1, 'Käse zwischen zwei Brotscheiben legen.'),
+(18, 2, 'Butter außen auf das Brot streichen.'),
+(18, 3, 'In heißer Pfanne von beiden Seiten goldbraun braten.'),
+(18, 4, 'Bis der Käse schmilzt.');
+
+-- Recipe 19: Club Sandwich
+INSERT INTO recipe_instructions VALUES 
+(19, 1, 'Brot toasten.'),
+(19, 2, 'Mayonnaise auf alle Scheiben streichen.'),
+(19, 3, 'Schinken, Tomaten und Salat schichten.'),
+(19, 4, 'Mit Zahnstochern fixieren.'),
+(19, 5, 'Diagonal halbieren und servieren.');
+
+-- Recipe 20: Tuna Salad
+INSERT INTO recipe_instructions VALUES 
+(20, 1, 'Thunfisch abtropfen lassen.'),
+(20, 2, 'Zwiebel fein hacken.'),
+(20, 3, 'Mit Mayonnaise und Senf vermischen.'),
+(20, 4, 'Mit Salz und Pfeffer abschmecken.'),
+(20, 5, 'Gekühlt servieren.');
+
+-- Recipe 21: Vegetable Soup
+INSERT INTO recipe_instructions VALUES 
+(21, 1, 'Gemüse waschen und schneiden.'),
+(21, 2, 'Zwiebel in Öl anbraten.'),
+(21, 3, 'Gemüse hinzufügen und kurz anbraten.'),
+(21, 4, 'Mit Wasser aufgießen.'),
+(21, 5, '25 Minuten köcheln lassen.'),
+(21, 6, 'Mit Salz und Pfeffer würzen.');
+
+-- Recipe 22: Tomato Soup
+INSERT INTO recipe_instructions VALUES 
+(22, 1, 'Zwiebel und Knoblauch in Öl anbraten.'),
+(22, 2, 'Tomaten hinzufügen.'),
+(22, 3, '20 Minuten köcheln lassen.'),
+(22, 4, 'Sahne einrühren.'),
+(22, 5, 'Pürieren und mit Salz und Pfeffer abschmecken.');
+
+-- Recipe 23: Pasta Salad
+INSERT INTO recipe_instructions VALUES 
+(23, 1, 'Nudeln nach Packungsanweisung kochen.'),
+(23, 2, 'Abkühlen lassen.'),
+(23, 3, 'Gemüse würfeln.'),
+(23, 4, 'Alles mit Olivenöl und Essig vermischen.'),
+(23, 5, 'Mit Salz und Pfeffer würzen.'),
+(23, 6, 'Durchziehen lassen.');
+
+-- Recipe 24: Quinoa Bowl
+INSERT INTO recipe_instructions VALUES 
+(24, 1, 'Quinoa kochen.'),
+(24, 2, 'Gemüse würfeln.'),
+(24, 3, 'Avocado in Scheiben schneiden.'),
+(24, 4, 'Alles in einer Schüssel anrichten.'),
+(24, 5, 'Mit Olivenöl, Limettensaft und Koriander würzen.');
+
+-- Recipe 25: Avocado Toast
+INSERT INTO recipe_instructions VALUES 
+(25, 1, 'Brot toasten.'),
+(25, 2, 'Avocado zerdrücken.'),
+(25, 3, 'Mit Limettensaft vermischen.'),
+(25, 4, 'Auf das Brot streichen.'),
+(25, 5, 'Mit Salz und Pfeffer würzen.');
+
+-- Recipe 26: Grilled Salmon
+INSERT INTO recipe_instructions VALUES 
+(26, 1, 'Lachs mit Olivenöl bestreichen.'),
+(26, 2, 'Zitrone auspressen.'),
+(26, 3, 'Mit Dill, Salz und Pfeffer würzen.'),
+(26, 4, 'Grill vorheizen.'),
+(26, 5, 'Lachs 6-8 Minuten pro Seite grillen.');
+
+-- Recipe 27: Beef Stew
+INSERT INTO recipe_instructions VALUES 
+(27, 1, 'Fleisch in Würfel schneiden.'),
+(27, 2, 'In Öl anbraten.'),
+(27, 3, 'Gemüse hinzufügen.'),
+(27, 4, 'Mit Wasser aufgießen.'),
+(27, 5, '2 Stunden schmoren lassen.'),
+(27, 6, 'Mit Salz und Pfeffer abschmecken.');
+
+-- Recipe 28: Chicken Curry
+INSERT INTO recipe_instructions VALUES 
+(28, 1, 'Hähnchen in Stücke schneiden.'),
+(28, 2, 'Zwiebel und Ingwer anbraten.'),
+(28, 3, 'Curry-Pulver hinzufügen.'),
+(28, 4, 'Hähnchen anbraten.'),
+(28, 5, 'Kokosmilch hinzugießen.'),
+(28, 6, '20 Minuten köcheln lassen.');
+
+-- Recipe 29: Fish Tacos
+INSERT INTO recipe_instructions VALUES 
+(29, 1, 'Fisch würzen und braten.'),
+(29, 2, 'Avocado zerdrücken.'),
+(29, 3, 'Mit Limettensaft vermischen.'),
+(29, 4, 'Tortillas erwärmen.'),
+(29, 5, 'Mit Fisch, Avocado und Salat füllen.');
+
+-- Recipe 30: Beef Tacos
+INSERT INTO recipe_instructions VALUES 
+(30, 1, 'Hackfleisch anbraten.'),
+(30, 2, 'Zwiebel hinzufügen.'),
+(30, 3, 'Mit Gewürzen würzen.'),
+(30, 4, 'Tortillas erwärmen.'),
+(30, 5, 'Mit Fleisch, Käse und Tomaten füllen.');
+
+-- Recipe 31: Vegetable Stir Fry
+INSERT INTO recipe_instructions VALUES 
+(31, 1, 'Gemüse in Streifen schneiden.'),
+(31, 2, 'Öl in der Pfanne erhitzen.'),
+(31, 3, 'Gemüse nacheinander anbraten.'),
+(31, 4, 'Mit Sojasauce ablöschen.'),
+(31, 5, 'Mit Salz würzen und servieren.');
+
+-- Recipe 32: Mushroom Risotto
+INSERT INTO recipe_instructions VALUES 
+(32, 1, 'Pilze putzen und schneiden.'),
+(32, 2, 'Zwiebel in Butter anbraten.'),
+(32, 3, 'Reis hinzufügen und anrösten.'),
+(32, 4, 'Nach und nach warme Brühe hinzugeben.'),
+(32, 5, 'Pilze unterheben.'),
+(32, 6, 'Parmesan einrühren.');
+
+-- Recipe 33: Baked Potato
+INSERT INTO recipe_instructions VALUES 
+(33, 1, 'Ofen auf 200°C vorheizen.'),
+(33, 2, 'Kartoffeln waschen und einstechen.'),
+(33, 3, '45-60 Minuten backen.'),
+(33, 4, 'Aufschneiden.'),
+(33, 5, 'Mit Butter und Käse garnieren.');
+
+-- Recipe 34: Meatballs
+INSERT INTO recipe_instructions VALUES 
+(34, 1, 'Hackfleisch mit Ei und Semmelbröseln vermischen.'),
+(34, 2, 'Zwiebel fein hacken und hinzufügen.'),
+(34, 3, 'Mit Salz und Pfeffer würzen.'),
+(34, 4, 'Bällchen formen.'),
+(34, 5, 'In heißem Öl rundherum anbraten.'),
+(34, 6, '15 Minuten fertig garen.');
+
+-- Recipe 35: Lasagna
+INSERT INTO recipe_instructions VALUES 
+(35, 1, 'Ofen auf 180°C vorheizen.'),
+(35, 2, 'Hackfleisch mit Zwiebel und Knoblauch anbraten.'),
+(35, 3, 'Tomaten hinzufügen und köcheln lassen.'),
+(35, 4, 'Lasagneblätter, Fleischsauce und Käse schichten.'),
+(35, 5, 'Mit Käse abschließen.'),
+(35, 6, '45 Minuten backen.');
+
+-- Recipe 36: Sushi Rolls
+INSERT INTO recipe_instructions VALUES 
+(36, 1, 'Sushi-Reis kochen und würzen.'),
+(36, 2, 'Nori-Blatt auf Bambusmatte legen.'),
+(36, 3, 'Reis dünn auftragen.'),
+(36, 4, 'Fisch und Gemüse in die Mitte legen.'),
+(36, 5, 'Fest zusammenrollen.'),
+(36, 6, 'Mit scharfem Messer schneiden.');
+
+-- Recipe 37: Pad Thai
+INSERT INTO recipe_instructions VALUES 
+(37, 1, 'Nudeln in warmem Wasser einweichen.'),
+(37, 2, 'Hähnchen in Streifen schneiden.'),
+(37, 3, 'Eier verquirlen.'),
+(37, 4, 'Hähnchen anbraten.'),
+(37, 5, 'Nudeln und Sauce hinzufügen.'),
+(37, 6, 'Ei einrühren und servieren.');
+
+-- Recipe 38: Pizza Margherita
+INSERT INTO recipe_instructions VALUES 
+(38, 1, 'Ofen auf 250°C vorheizen.'),
+(38, 2, 'Teig ausrollen.'),
+(38, 3, 'Mit Tomatensoße bestreichen.'),
+(38, 4, 'Mozzarella und Basilikum belegen.'),
+(38, 5, 'Mit Olivenöl beträufeln.'),
+(38, 6, '10-12 Minuten backen.');
+
+-- Recipe 39: Ramen
+INSERT INTO recipe_instructions VALUES 
+(39, 1, 'Nudeln kochen.'),
+(39, 2, 'Brühe erhitzen.'),
+(39, 3, 'Eier weich kochen.'),
+(39, 4, 'Spinat blanchieren.'),
+(39, 5, 'Alles in Schüssel anrichten.'),
+(39, 6, 'Mit Sojasauce würzen.');
+
+-- Recipe 40: Falafel
+INSERT INTO recipe_instructions VALUES 
+(40, 1, 'Linsen über Nacht einweichen.'),
+(40, 2, 'Mit Zwiebel und Knoblauch pürieren.'),
+(40, 3, 'Petersilie und Gewürze hinzufügen.'),
+(40, 4, 'Mehl unterkneten.'),
+(40, 5, 'Bällchen formen.'),
+(40, 6, 'In heißem Öl frittieren.');
+
+-- Recipe 41: Greek Salad
+INSERT INTO recipe_instructions VALUES 
+(41, 1, 'Tomaten und Gurken würfeln.'),
+(41, 2, 'Feta-Käse zerbröckeln.'),
+(41, 3, 'Oliven hinzufügen.'),
+(41, 4, 'Mit Olivenöl und Essig anmachen.'),
+(41, 5, 'Gut vermischen und servieren.');
+
+-- Recipe 42: Chicken Tikka Masala
+INSERT INTO recipe_instructions VALUES 
+(42, 1, 'Hähnchen marinieren.'),
+(42, 2, 'In der Pfanne anbraten.'),
+(42, 3, 'Zwiebel und Ingwer anbraten.'),
+(42, 4, 'Curry-Pulver hinzufügen.'),
+(42, 5, 'Tomaten und Sahne hinzugeben.'),
+(42, 6, 'Hähnchen hinzufügen und schmoren.');
+
+-- Recipe 43: Bibimbap
+INSERT INTO recipe_instructions VALUES 
+(43, 1, 'Reis kochen.'),
+(43, 2, 'Gemüse separat anbraten.'),
+(43, 3, 'Eier braten.'),
+(43, 4, 'Alles in Schüssel anrichten.'),
+(43, 5, 'Mit Sojasauce und Sesamöl servieren.');
+
+-- Recipe 44: Paella
+INSERT INTO recipe_instructions VALUES 
+(44, 1, 'Hähnchen und Fisch vorbereiten.'),
+(44, 2, 'In Paella-Pfanne anbraten.'),
+(44, 3, 'Reis hinzufügen.'),
+(44, 4, 'Mit Brühe aufgießen.'),
+(44, 5, 'Gemüse hinzufügen.'),
+(44, 6, '20 Minuten köcheln lassen.');
+
+-- Recipe 45: Pho (Missing recipe - adding based on typical recipe)
+INSERT INTO recipe_instructions VALUES 
+(45, 1, 'Brühe mit Gewürzen kochen.'),
+(45, 2, 'Nudeln separat kochen.'),
+(45, 3, 'Fleisch dünn schneiden.'),
+(45, 4, 'Nudeln in Schüssel geben.'),
+(45, 5, 'Mit heißer Brühe übergießen.'),
+(45, 6, 'Mit Kräutern garnieren.');
+
+-- Recipe 46: Quesadilla
+INSERT INTO recipe_instructions VALUES 
+(46, 1, 'Käse zwischen Tortillas legen.'),
+(46, 2, 'In heißer Pfanne von beiden Seiten braten.'),
+(46, 3, 'Bis der Käse schmilzt.'),
+(46, 4, 'In Dreiecke schneiden.'),
+(46, 5, 'Warm servieren.');
+
+-- Recipe 47: Instant Noodles Upgrade
+INSERT INTO recipe_instructions VALUES 
+(47, 1, 'Nudeln nach Anleitung kochen.'),
+(47, 2, 'Ei hinzufügen.'),
+(47, 3, 'Gemüse hinzugeben.'),
+(47, 4, 'Würzpaste einrühren.'),
+(47, 5, 'Heiß servieren.');
+
+-- Recipe 48: Egg Fried Rice
+INSERT INTO recipe_instructions VALUES 
+(48, 1, 'Reis vom Vortag verwenden.'),
+(48, 2, 'Eier verquirlen und stocken lassen.'),
+(48, 3, 'Reis in der Pfanne anbraten.'),
+(48, 4, 'Ei unterheben.'),
+(48, 5, 'Mit Sojasauce würzen.');
+
+-- Recipe 49: Grilled Chicken
+INSERT INTO recipe_instructions VALUES 
+(49, 1, 'Hähnchen marinieren.'),
+(49, 2, 'Grill vorheizen.'),
+(49, 3, 'Hähnchen von beiden Seiten grillen.'),
+(49, 4, 'Bis es durch ist.'),
+(49, 5, 'Ruhen lassen und servieren.');
+
+-- Recipe 50: Vegetable Wrap
+INSERT INTO recipe_instructions VALUES 
+(50, 1, 'Gemüse waschen und schneiden.'),
+(50, 2, 'Tortilla erwärmen.'),
+(50, 3, 'Mit Sauce bestreichen.'),
+(50, 4, 'Gemüse darauf verteilen.'),
+(50, 5, 'Fest zusammenrollen.');
