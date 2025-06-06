@@ -10,6 +10,9 @@ import Footer from './components/Footer';
 import FavoritesPage from './pages/FavoritesPage';
 import SearchResults from './pages/SearchResults';
 import { fetchRecipes } from './api/recipes'; // ✅ Named import
+import { AdminAuthProvider } from './context/AdminAuthContext';
+import AdminBasicAuth from './components/AdminBasicAuth.jsx';
+import AdminLogin from './components/AdminLogin';
 
 function App() {
   const [recipes, setRecipes] = useState([]);
@@ -22,19 +25,37 @@ function App() {
 
   return (
     <Router>
-      <Header />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/recipes" element={<RecipeListPage />} />
-        <Route path="/recipes/:id" element={<RecipeDetailPage />} />
-        <Route path="/add" element={<AddRecipePage />} />
-        <Route path="/edit/:id" element={<EditRecipePage />} />
-        <Route path="/favorites" element={<FavoritesPage />} />
-        <Route path="/search" element={<SearchResults allRecipes={recipes} />} />
-      </Routes>
-      <Footer />
+      <AdminAuthProvider>
+        <Header />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/recipes" element={<RecipeListPage />} />
+          <Route path="/recipes/:id" element={<RecipeDetailPage />} />
+          <Route path="/admin-login" element={<AdminLogin />} />
+          <Route
+            path="/add"
+            element={
+              <AdminBasicAuth>
+                <AddRecipePage />
+              </AdminBasicAuth>
+            }
+          />
+          <Route
+            path="/edit/:id"
+            element={
+              <AdminBasicAuth>
+                <EditRecipePage />
+              </AdminBasicAuth>
+            }
+          />
+          <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="/search" element={<SearchResults allRecipes={recipes} />} />
+        </Routes>
+        <Footer />
+      </AdminAuthProvider>
     </Router>
   );
 }
 
 export default App;
+

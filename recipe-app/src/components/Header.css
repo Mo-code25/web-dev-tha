@@ -133,6 +133,37 @@
   color: #8cb369 !important;
 }
 
+.admin-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 120px;
+}
+
+.admin-login-btn,
+.admin-logout-btn {
+    background-color: #8cb369;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.admin-login-btn:hover,
+.admin-logout-btn:hover {
+    background-color: #4a766a;
+}
+
+.admin-welcome {
+  font-size: 0.9rem;
+  color: #5b8e7d;
+  font-weight: 600;
+}
+
 .burger {
   font-size: 1.5rem;
   background: none;
@@ -196,6 +227,37 @@
     flex-direction: column;
     gap: 15px;
   }
+
+  .admin-controls {
+  display: flex;
+  align-items: center;
+  gap: 120px;
+  margin-left: auto;
+  }
+
+  .admin-login-btn,
+  .admin-logout-btn {
+    background-color: #8cb369;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .admin-login-btn:hover,
+  .admin-logout-btn:hover {
+    background-color: #4a766a;
+  }
+
+  .admin-welcome {
+  font-size: 0.9rem;
+  color: #5b8e7d;
+  font-weight: 600;
+  }
 }
 
 @media (max-width: 600px) {
@@ -210,4 +272,11 @@
   .search-container {
     max-width: 100%;
   }
+
+  .admin-login-btn {
+    margin-top: 10px;
+    display: block;
+    width: 100%;
+  }
 }
+
