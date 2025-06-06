@@ -1,103 +1,101 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import '../styles/RecipeDetailPage.css'; // Reuse the same CSS for consistency
 
-interface Recipe {
-  id: number;
-  title: string;
-  description: string;
-  image?: string;
-}
+const AddRecipePage = () => {
+    const [title, setTitle] = useState('');
+    const [description, setDescription] = useState('');
+    const [image, setImage] = useState(null);
+    const [ingredients, setIngredients] = useState('');
+    const [instructions, setInstructions] = useState('');
+    const [message, setMessage] = useState(null);
 
-interface RecipeCardProps {
-  recipe: Recipe;
-  onDelete: (id: number) => void;
-  onDuplicate: (id: number) => void;
-}
+    const handleSubmit = async (e) => {
+        e.preventDefault();
 
-const RecipeCard: React.FC<RecipeCardProps> = ({ recipe, onDelete, onDuplicate }) => {
-  return (
-    <div
-      style={{
-        border: '1px solid #ddd',
-        borderRadius: '8px',
-        padding: '1rem',
-        backgroundColor: '#f9f9f9',
-        boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-      }}
-    >
-      <img
-        src={recipe.image ? `http://localhost:9000${recipe.image}` : '/placeholder.png'}
-        alt={recipe.title}
-        style={{
-          width: '100%',
-          height: '150px',
-          objectFit: 'cover',
-          borderRadius: '6px',
-        }}
-      />
-      <h3 style={{ marginTop: '0.5rem' }}>{recipe.title}</h3>
-      <p style={{ fontSize: '0.9rem', color: '#555' }}>{recipe.description}</p>
-      <div style={{ marginTop: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-        {/* View Button */}
-        <Link
-          to={`/recipes/${recipe.id}`}
-          style={{
-            backgroundColor: '#17a2b8',
-            color: '#fff',
-            padding: '0.4rem 0.8rem',
-            borderRadius: '4px',
-            textDecoration: 'none',
-          }}
-        >
-          View
-        </Link>
+        const formData = new FormData();
+        formData.append('title', title);
+        formData.append('description', description);
+        formData.append('ingredients', ingredients);
+        formData.append('instructions', instructions);
+        formData.append('image', image);
 
-        {/* Edit Button */}
-        <Link
-          to={`/edit/${recipe.id}`}
-          style={{
-            backgroundColor: '#007bff',
-            color: '#fff',
-            padding: '0.4rem 0.8rem',
-            borderRadius: '4px',
-            textDecoration: 'none',
-          }}
-        >
-          Edit
-        </Link>
+        try {
+            const res = await fetch('http://localhost:9000/api/recipes', {
+                method: 'POST',
+                body: formData,
+            });
 
-        {/* Delete Button */}
-        <button
-          onClick={() => onDelete(recipe.id)}
-          style={{
-            backgroundColor: '#dc3545',
-            color: '#fff',
-            border: 'none',
-            padding: '0.4rem 0.8rem',
-            borderRadius: '4px',
-            cursor: 'pointer',
-          }}
-        >
-          Delete
-        </button>
+            if (!res.ok) throw new Error('Failed to add recipe');
 
-        {/* Duplicate Button */}
-        <button
-          onClick={() => onDuplicate(recipe.id)}
-          style={{
-            backgroundColor: '#ffc107',
-            color: '#000',
-            border: 'none',
-            padding: '0.4rem 0.8rem',
-            borderRadius: '4px',
-            cursor: 'pointer',
-          }}
-        >
-          Duplicate
-        </button>
-      </div>
-    </div>
-  );
+            const data = await res.json();
+            setMessage(`Recipe added: ${data.title}`);
+            setTitle('');
+            setDescription('');
+            setIngredients('');
+            setInstructions('');
+            setImage(null);
+        } catch (err) {
+            console.error('Error:', err);
+            setMessage('Error adding recipe');
+        }
+    };
+
+    return (
+        <div className="recipe-detail-page">
+            <div className="recipe-detail-container">
+                <h2>Add a New Recipe</h2>
+                {message && <p className="success-text">{message}</p>}
+
+                <form onSubmit={handleSubmit} className="recipe-form">
+                    <label className="form-label">Title</label>
+                    <input
+                        type="text"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                        required
+                        className="form-input"
+                    />
+
+                    <label className="form-label">Description</label>
+                    <textarea
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        required
+                        className="form-input"
+                    />
+
+                    <label className="form-label">Ingredients (one per line)</label>
+                    <textarea
+                        value={ingredients}
+                        onChange={(e) => setIngredients(e.target.value)}
+                        required
+                        className="form-input"
+                    />
+
+                    <label className="form-label">Instructions (one step per line)</label>
+                    <textarea
+                        value={instructions}
+                        onChange={(e) => setInstructions(e.target.value)}
+                        required
+                        className="form-input"
+                    />
+
+                    <label className="form-label">Image</label>
+                    <input
+                        type="file"
+                        onChange={(e) => setImage(e.target.files[0])}
+                        accept="image/*"
+                        required
+                        className="form-input"
+                    />
+
+                    <button type="submit" className="edit-link">
+                        Submit Recipe
+                    </button>
+                </form>
+            </div>
+        </div>
+    );
 };
 
-export default RecipeCard;
+export default AddRecipePage;
