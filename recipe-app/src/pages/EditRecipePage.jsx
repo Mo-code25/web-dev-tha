@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import '../styles/EditRecipePage.css';  // Import custom styles
+import '../styles/EditRecipePage.css';  
 
 function EditRecipePage() {
     const { id } = useParams();
@@ -11,6 +11,8 @@ function EditRecipePage() {
         servings: '',
         prep_time: '',
         cook_time: '',
+        ingredients: '',
+    instructions: '',
         image: null,
     });
     const [message, setMessage] = useState(null);
@@ -40,6 +42,9 @@ function EditRecipePage() {
         const formData = new FormData();
         formData.append('title', recipe.title);
         formData.append('description', recipe.description);
+         formData.append("servings", recipe.servings)
+    formData.append("prep_time", recipe.prep_time)
+    formData.append("cook_time", recipe.cook_time)
         formData.append('ingredients', recipe.ingredients);
         formData.append('instructions', recipe.instructions);
         if (recipe.image instanceof File) {
@@ -92,41 +97,72 @@ function EditRecipePage() {
                     />
                 </div>
 
-                <div className="form-group">
+
+                 <div className="form-row">
+          <div className="form-col">
                     <label className="label">Servings</label>
-                    <textarea
+                    <input type="text"
                         name="servings"
                         value={recipe.servings}
                         onChange={handleChange}
-                        rows="4"
-                        className="textarea"
+          
+                        className="input"
                         
                     />
                 </div>
 
-                <div className="form-group">
-                    <label className="label">Prep_time</label>
-                    <textarea
+          <div className="form-col">
+                    <label className="label">Prep time</label>
+                    <input type="text"
                         name="prep_time"
                         value={recipe.prep_time}
                         onChange={handleChange}
-                        rows="5"
-                        className="textarea"
+                     
+                        className="input"
                         required
                     />
                 </div>
 
-                <div className="form-group">
-                    <label className="label">Cook_time</label>
-                    <textarea
-                        name="prep_time"
+
+          <div className="form-col">
+                    <label className="label">Cook time</label>
+                    <input
+                        type="text"
+                        name="cook_time"
                         value={recipe.cook_time}
                         onChange={handleChange}
-                        rows="5"
-                        className="textarea"
+               
+                        className="input"
                         required
                     />
+                </div>  
                 </div>
+
+ <div className="form-group">
+          <label className="label">Ingredients</label>
+          <textarea
+            name="ingredients"
+            value={recipe.ingredients}
+            onChange={handleChange}
+            rows="5"
+            className="textarea"
+            placeholder="Enter ingredients, one per line"
+            required
+          />
+        </div>
+
+        <div className="form-group">
+          <label className="label">Instructions</label>
+          <textarea
+            name="instructions"
+            value={recipe.instructions}
+            onChange={handleChange}
+            rows="6"
+            className="textarea"
+            placeholder="Enter instructions, one per line"
+            required
+          />
+        </div>
 
                 <div className="form-group">
                     <label className="label">Current Image</label>

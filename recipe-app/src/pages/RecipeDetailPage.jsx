@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { fetchRecipe } from '../api/recipes';
+import "../styles/RecipeDetailPage.css"
 
 function RecipeDetailPage() {
     const { id } = useParams();
@@ -21,75 +22,82 @@ function RecipeDetailPage() {
             });
     }, [id]);
 
-    if (loading) return <p>Loading...</p>;
-    if (error) return <p style={{ color: 'red' }}>{error}</p>;
-
+    if (loading) return <div className="recipe-detail-page"><p className="loading-text">Loading...</p></div>;
+    if (error) return <div className="recipe-detail-page"><p className="error-text">{error}</p></div>;
     return (
-        <div style={{ padding: '2rem', fontFamily: 'Arial, sans-serif' }}>
-            <h2>{recipe.title}</h2>
-
+       <div className="recipe-detail-page">
+            <div className="recipe-detail-container">
+                <h2 className="recipe-title">{recipe.title}</h2>
             {/* Image preview */}
-            <img
-    src={
-        recipe.image
-            ? recipe.image.startsWith('http')
-                ? recipe.image
-                : `http://localhost:9000${recipe.image.startsWith('/') ? recipe.image : '/' + recipe.image}`
-            : '/placeholder.png'
-    }
-    alt={recipe.title}
-    style={{
-        width: '300px',
-        height: '300px',
-        objectFit: 'cover',
-        borderRadius: '8px',
-        marginBottom: '1rem'
-    }}
-    onError={(e) => {
-        e.target.onerror = null;
-        e.target.src = '/placeholder.png';
-    }}
-/>
+           <img
+                    src={
+                        recipe.image
+                            ? recipe.image.startsWith('http')
+                                ? recipe.image
+                                : `http://localhost:9000${recipe.image.startsWith('/') ? recipe.image : '/' + recipe.image}`
+                            : '/placeholder.png'
+                    }
+                    alt={recipe.title}
+                    className="recipe-image"
+                    onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = '/placeholder.png';
+                    }}
+                />
+
 
             {/* Recipe details */}
-            <div style={{ lineHeight: '1.6', maxWidth: '600px' }}>
-                <p><strong>Description:</strong> {recipe.description}</p>
+ <div className="recipe-content">
+                    <div className="recipe-section">
+                        <p className="description-text"><strong>Description:</strong> {recipe.description}</p>
+                    </div>
 
-                <p><strong>Preparation Time:</strong> {recipe.prep_time} minutes</p>
-                <p><strong>Cooking Time:</strong> {recipe.cook_time} minutes</p>
-                
-                <p><strong>Ingredients:</strong></p>
-                <pre style={{ background: '#f1f1f1', padding: '1rem', borderRadius: '6px' }}>
-                    {Array.isArray(recipe.ingredients) && recipe.ingredients.length > 0
-                        ? recipe.ingredients.map((ing, idx) => `${ing.quantity} ${ing.name}\n`)
-                        : 'No ingredients found.'}
-                </pre>
-
-                <p><strong>Instructions:</strong></p>
-                <pre style={{ background: '#f9f9f9', padding: '1rem', borderRadius: '6px' }}>
-                    {Array.isArray(recipe.instructions) && recipe.instructions.length > 0
-                        ? recipe.instructions.map((step, idx) => `${step.step}. ${step.text}\n`)
-                        : 'No instructions found.'}
-                </pre>
+                    <div className="recipe-info">
+                        <div className="info-item">
+<div className="info-label">Servings</div>
+              <div className="info-value">{recipe.servings || "Not specified"}</div>
             </div>
+            <div className="info-item">
 
-            {/* Edit link */}
-            <Link
-                to={`/edit/${recipe.id}`}
-                style={{
-                    display: 'inline-block',
-                    marginTop: '1.5rem',
-                    padding: '0.5rem 1rem',
-                    backgroundColor: '#007bff',
-                    color: '#fff',
-                    borderRadius: '4px',
-                    textDecoration: 'none',
-                }}
-            >
-                Edit Recipe
-            </Link>
+                            
+                            <div className="info-label">Preparation Time</div>
+                            <div className="info-value">{recipe.prep_time} minutes</div>
+                        </div>
+                        <div className="info-item">
+                            <div className="info-label">Cooking Time</div>
+                            <div className="info-value">{recipe.cook_time} minutes</div>
+                        </div>
+                    </div>
+
+                    <div className="recipe-section">
+                        <h3 className="section-title">Ingredients</h3>
+                        <div className="ingredients-list">
+                            {Array.isArray(recipe.ingredients) && recipe.ingredients.length > 0
+                                ? recipe.ingredients.map((ing, idx) => `${ing.quantity} ${ing.name}\n`)
+                                : 'No ingredients found.'}
+                        </div>
+                    </div>
+
+                    <div className="recipe-section">
+                        <h3 className="section-title">Instructions</h3>
+                        <div className="instructions-list">
+                            {Array.isArray(recipe.instructions) && recipe.instructions.length > 0
+                                ? recipe.instructions.map((step, idx) => `${step.step}. ${step.text}\n`)
+                                : 'No instructions found.'}
+                        </div>
+                    </div>
+                </div>
+
+
+        <div className="edit-button-container">
+          <Link to={`/edit/${recipe.id}`} className="edit-link">
+            Edit Recipe
+          </Link>
+        </div>
+            </div>
         </div>
     );
 }
+
 
 export default RecipeDetailPage;
