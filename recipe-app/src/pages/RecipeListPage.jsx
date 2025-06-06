@@ -1,10 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { fetchRecipes, deleteRecipe, duplicateRecipe } from '../api/recipes';
-import RecipeCard from '../components/RecipeCard';  // Make sure the import path is correct
-
+import RecipeCard from '../components/RecipeCard';
+import '../styles/App.css';
 
 function RecipeListPage() {
     const [recipes, setRecipes] = useState([]);
+    const [filters, setFilters] = useState({
+        diet: [],
+        allergies: [],
+        cuisine: [],
+        types: [],
+    });
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(true);
     const [message, setMessage] = useState('');
@@ -46,12 +52,14 @@ function RecipeListPage() {
         }
     };
 
-     const handleCheckboxChange = (category, value) => {
+    const handleCheckboxChange = (category, value) => {
         setFilters((prev) => {
             const isSelected = prev[category].includes(value);
             return {
                 ...prev,
-                [category]: isSelected ? prev[category].filter((item) => item !== value) : [...prev[category], value],
+                [category]: isSelected
+                    ? prev[category].filter((item) => item !== value)
+                    : [...prev[category], value],
             };
         });
     };
@@ -74,18 +82,18 @@ function RecipeListPage() {
         );
     });
 
-
     if (loading) return <p>Loading recipes...</p>;
     if (error) return <p style={{ color: 'red' }}>{error}</p>;
 
     return (
         <div className="recipe-list-page">
-            {message && (
-                <div className="message success">{message}</div>
-            )}
+            {message && <div className="message success">{message}</div>}
+
             <div className="container">
-                <h2 className="section-title">Recipe List</h2>
+                <h2 className="section-title">All Recipes</h2>
+
                 <div className="recipes-container">
+                    {/* Filter Sidebar */}
                     <div className="filter-sidebar">
                         <h4 className="filter-title">Filters</h4>
 
@@ -122,20 +130,24 @@ function RecipeListPage() {
                         />
 
                         <button className="reset-btn" onClick={resetFilters}>
-                            Reset
+                            Reset Filters
                         </button>
                     </div>
 
+                    {/* Recipe Grid */}
                     <div className="recipe-content">
                         <div className="recipe-grid">
                             {filteredRecipes.map((recipe) => (
                                 <RecipeCard
                                     key={recipe.id}
                                     recipe={recipe}
-                                    onDelete={handleDelete}
-                                    onDuplicate={handleDuplicate}
+                                    onDelete={() => handleDelete(recipe.id)}
+                                    onDuplicate={() => handleDuplicate(recipe.id)}
                                 />
                             ))}
+                            {filteredRecipes.length === 0 && (
+                                <p>No recipes match your selected filters.</p>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -147,10 +159,14 @@ function RecipeListPage() {
 function FilterCategory({ title, category, options, selected, onChange }) {
     return (
         <div className="filter-category">
-            <h5 className={`filter-label ${category}`}>{title}</h5>
+            <h5 className="filter-label">{title}</h5>
             {options.map((option) => (
                 <label key={option} className="filter-option">
-                    <input type="checkbox" checked={selected.includes(option)} onChange={() => onChange(option)} />
+                    <input
+                        type="checkbox"
+                        checked={selected.includes(option)}
+                        onChange={() => onChange(option)}
+                    />
                     <span>{option}</span>
                 </label>
             ))}

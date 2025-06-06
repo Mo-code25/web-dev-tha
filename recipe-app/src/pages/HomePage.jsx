@@ -7,23 +7,16 @@ import "../styles/App.css"
 
 function HomePage() {
   const [recipes, setRecipes] = useState([])
-  const [filters, setFilters] = useState({
-    diet: [],
-    allergies: [],
-    cuisine: [],
-    types: [],
-  })
 
   useEffect(() => {
     fetchRecipes()
       .then((data) => {
-        setRecipes(data.slice(0, 6))
+        setRecipes(data.slice(0, 8)) // Show just a few featured recipes
       })
       .catch((err) => {
         console.error("Failed to load recipes for homepage", err)
       })
   }, [])
-
 
   return (
     <div className="home-page">
@@ -36,74 +29,30 @@ function HomePage() {
               <h3 className="subheading">Find sustainable recipes to nourish yourself and the planet.</h3>
             </div>
           </div>
-
           <div className="salad-image">
             <img src="/salad.jpg" alt="Salad" className="salad-img" />
           </div>
         </div>
       </section>
 
-      {/* Recipes Section with Filters */}
+      {/* Featured Recipes Section */}
       <section className="recipes-section">
         <div className="container">
-          <h2 className="section-title">Explore Our Recipes</h2>
-
-          <div className="recipes-container">
-            {/* Filter Sidebar */}
-            <div className="filter-sidebar">
-              <h4 className="filter-title">Filters</h4>
-
-              <FilterCategory
-                title="Diet"
-                category="diet"
-                options={["Dairy Free", "Egg Free", "Sugar Free", "Gluten Free"]}
-                selected={filters.diet}
-                onChange={(value) => handleCheckboxChange("diet", value)}
+          <h2 className="section-title">Featured Recipes</h2>
+          <div className="recipe-grid">
+            {recipes.map((recipe) => (
+              <RecipeCard
+                key={recipe.id}
+                recipe={recipe}
+                onDelete={() => {}}
+                onDuplicate={() => {}}
               />
-
-              <FilterCategory
-                title="Allergies"
-                category="allergies"
-                options={["Gluten", "Legumes", "Grain", "Fruits"]}
-                selected={filters.allergies}
-                onChange={(value) => handleCheckboxChange("allergies", value)}
-              />
-
-              <FilterCategory
-                title="Cuisine"
-                category="cuisine"
-                options={["Asian", "Italian", "Chinese", "Thai"]}
-                selected={filters.cuisine}
-                onChange={(value) => handleCheckboxChange("cuisine", value)}
-              />
-
-              <FilterCategory
-                title="Types"
-                category="types"
-                options={["Breakfast", "Main Dishes", "Appetizers"]}
-                selected={filters.types}
-                onChange={(value) => handleCheckboxChange("types", value)}
-              />
-
-              <button className="reset-btn" onClick={resetFilters}>
-                Reset
-              </button>
-            </div>
-
-            {/* Recipe Grid */}
-            <div className="recipe-content">
-              <div className="recipe-grid">
-                {recipes.map((recipe) => (
-                  <RecipeCard key={recipe.id} recipe={recipe} onDelete={() => {}} onDuplicate={() => {}} />
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
     </div>
   )
 }
-
 
 export default HomePage
