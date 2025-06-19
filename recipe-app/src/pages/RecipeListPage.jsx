@@ -18,7 +18,23 @@ function RecipeListPage() {
     useEffect(() => {
         fetchRecipes()
             .then((data) => {
-                setRecipes(data);
+                const normalized = data.map((recipe) => ({
+                    ...recipe,
+                    diet: Array.isArray(recipe.diet)
+                        ? recipe.diet
+                        : recipe.diet
+                            ? recipe.diet.split(',').map(s => s.trim())
+                            : [],
+                    allergies: Array.isArray(recipe.allergies)
+                        ? recipe.allergies
+                        : recipe.allergies
+                            ? recipe.allergies.split(',').map(s => s.trim())
+                            : [],
+                }));
+
+                console.log("Normalized recipes:", normalized)
+
+                setRecipes(normalized);
                 setLoading(false);
             })
             .catch((err) => {

@@ -37,6 +37,8 @@ app.get('/api/recipes', async (req, res) => {
             servings: r.servings,
             prep_time: r.prep_time,
             cook_time: r.cook_time,
+            allergies: r.allergies,
+            diet: r.diet,
         }));
 
         res.json(recipes);

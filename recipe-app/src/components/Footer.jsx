@@ -47,7 +47,7 @@ function Footer() {
         <div className="footer-section">
           <h3 className="footer-subtitle">Folge uns</h3>
           <div className="social-icons">
-            <a href="#" aria-label="Instagram">
+            <a href="github.com" aria-label="Instagram">
               <i className="social-icon">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -66,7 +66,7 @@ function Footer() {
                 </svg>
               </i>
             </a>
-            <a href="#" aria-label="Twitter">
+            <a href="github.com" aria-label="Twitter">
               <i className="social-icon">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

@@ -1,14 +1,23 @@
 // Recipe fetch
 export async function fetchRecipes() {
-    const response = await fetch('http://localhost:9000/api/recipes');
+  const response = await fetch('http://localhost:9000/api/recipes');
 
-    if (!response.ok) {
-        throw new Error('Failed to fetch recipes');
-    }
+  const contentType = response.headers.get('content-type');
+  const text = await response.text();
 
-    const data = await response.json();
-    return data;
+  console.log("Raw response text:", text); // 👈 See what you're actually getting
+
+  if (!response.ok) {
+    throw new Error(`Server responded with status ${response.status}`);
+  }
+
+  if (!contentType || !contentType.includes('application/json')) {
+    throw new Error(`Expected JSON but got: ${contentType}`);
+  }
+
+  return JSON.parse(text);
 }
+
 
 // For single recipe by ID
 export async function fetchRecipe(id) {
