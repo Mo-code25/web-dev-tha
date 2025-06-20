@@ -1,4 +1,4 @@
-/* Completely static recipe card with NO hover effects or transitions */
+/* Static recipe card - no hover effects unless .clickable is added */
 .recipe-card {
   border: 1px solid #e0e0e0;
   border-radius: 8px;
@@ -6,21 +6,30 @@
   background-color: #fff;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   font-family: "Comfortaa", sans-serif;
-  /* Explicitly disable all transitions and animations */
   transition: none !important;
   transform: none !important;
   animation: none !important;
 }
 
-/* Explicitly override any hover effects */
 .recipe-card:hover {
   transform: none !important;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
   border: 1px solid #e0e0e0 !important;
   background-color: #fff !important;
-  /* Ensure absolutely no changes on hover */
   transition: none !important;
   animation: none !important;
+}
+
+.recipe-card.clickable {
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  will-change: transform, box-shadow;
+}
+
+.recipe-card.clickable:hover {
+  transform: scale(1.02);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+  background-color: #f5f5f5;
 }
 
 .recipe-image-container {
@@ -37,11 +46,13 @@
   object-fit: cover;
 }
 
+/* Favorite Button */
 .favorite-button {
   position: absolute;
   top: 10px;
   right: 10px;
   background-color: rgba(255, 255, 255, 0.8);
+  border: none;
   border-radius: 50%;
   width: 36px;
   height: 36px;
@@ -50,16 +61,49 @@
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  padding: 0;
 }
 
+/* Heart Icon */
 .heart-icon {
   color: #dc3545;
-  fill: none;
+  stroke: #dc3545;
+  stroke-width: 2;
   transition: fill 0.3s ease;
 }
 
-.favorite-button:hover .heart-icon {
+.heart-filled {
   fill: #dc3545;
+}
+
+/* Hover Logic */
+.favorite-button:hover .heart-icon[fill="none"] {
+  fill: #dc3545;
+}
+
+.favorite-button:hover .heart-icon[fill="#dc3545"] {
+  fill: none;
+}
+
+.favorite-button:hover .heart-filled {
+  fill: none !important;
+}
+
+.favorite-button:hover .heart-icon:not(.heart-filled) {
+  fill: #dc3545;
+}
+
+.favorite-message {
+  position: absolute;
+  top: 50px;
+  right: 10px;
+  background-color: #28a745;
+  color: white;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+  z-index: 3;
+  white-space: nowrap;
 }
 
 .recipe-title {
@@ -136,27 +180,7 @@
   background-color: #138496;
 }
 
-@media (max-width: 768px) {
-  .recipe-actions {
-    justify-content: space-between;
-  }
-
-  .recipe-button {
-    flex: 1 0 calc(50% - 0.5rem);
-    text-align: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .recipe-card {
-    padding: 0.8rem;
-  }
-
-  .recipe-image-container {
-    height: 150px;
-  }
-}
-
+/* Share Button */
 .share-button {
   background: none;
   border: none;
@@ -184,6 +208,7 @@
   border-radius: 4px;
   z-index: 10;
 }
+
 .icon-button.share-button {
   position: absolute;
   top: 10px;
@@ -192,9 +217,9 @@
   cursor: pointer;
   background-color: rgba(255, 255, 255, 0.8);
   border-radius: 50%;
-  width: 30px;        /* increased size for better click area */
+  width: 30px;
   height: 30px;
-  padding: 5px;       /* padding inside the button */
+  padding: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -205,7 +230,6 @@
 .icon-button.share-button:hover {
   background-color: rgba(255, 255, 255, 1);
 }
-
 
 .copy-tooltip {
   position: absolute;
@@ -225,14 +249,24 @@
   display: block;
 }
 
-.recipe-card.clickable {
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-  will-change: transform, box-shadow;
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .recipe-actions {
+    justify-content: space-between;
+  }
+
+  .recipe-button {
+    flex: 1 0 calc(50% - 0.5rem);
+    text-align: center;
+  }
 }
 
-.recipe-card.clickable:hover {
-  transform: scale(1.02);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
-  background-color: #f5f5f5;
+@media (max-width: 480px) {
+  .recipe-card {
+    padding: 0.8rem;
+  }
+
+  .recipe-image-container {
+    height: 150px;
+  }
 }

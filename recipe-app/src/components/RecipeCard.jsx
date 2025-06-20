@@ -1,26 +1,45 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './RecipeCard.css';
 import { useAdminAuth } from '../context/AdminAuthContext';
+import { addToFavorites, removeFromFavorites, isFavorite } from "../utils/favorites";
 
-
-const RecipeCard = ({ recipe, onDelete, onDuplicate }) => {
+const RecipeCard = ({ recipe, onDelete, onDuplicate, onFavoriteToggle, isFavoritesPage = false }) => {
   const [copied, setCopied] = useState(false);
+  const [isFavorited, setIsFavorited] = useState(false);
+  const [showFavoriteMessage, setShowFavoriteMessage] = useState(false);
   const navigate = useNavigate();
   const { auth } = useAdminAuth();
 
+  useEffect(() => {
+    setIsFavorited(isFavorite(recipe.id));
+  }, [recipe.id]);
 
   const handleShare = (e) => {
-    e.stopPropagation(); // Prevent click from bubbling to card
+    e.stopPropagation();
     const recipeUrl = `${window.location.origin}/recipes/${recipe.id}`;
     navigator.clipboard.writeText(recipeUrl)
       .then(() => {
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       })
-      .catch(err => {
-        console.error('Failed to copy URL:', err);
-      });
+      .catch(err => console.error('Failed to copy URL:', err));
+  };
+
+  const handleFavorite = (e) => {
+    e.stopPropagation();
+    if (isFavorited) {
+      removeFromFavorites(recipe.id);
+      setIsFavorited(false);
+      if (isFavoritesPage && onFavoriteToggle) {
+        onFavoriteToggle(recipe.id);
+      }
+    } else {
+      addToFavorites(recipe.id);
+      setIsFavorited(true);
+      setShowFavoriteMessage(true);
+      setTimeout(() => setShowFavoriteMessage(false), 2000);
+    }
   };
 
   const handleCardClick = () => {
@@ -64,14 +83,30 @@ const RecipeCard = ({ recipe, onDelete, onDuplicate }) => {
           </svg>
         </button>
 
-        {/* Favorite Icon */}
-        <Link to="/favorites" className="favorite-button" title="Add to favorites" onClick={(e) => e.stopPropagation()}>
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="heart-icon">
+        {/* Favorite Icon (Toggle) */}
+        <button
+          onClick={handleFavorite}
+          className="favorite-button"
+          title={isFavorited ? "Remove from favorites" : "Add to favorites"}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill={isFavorited ? "#dc3545" : "none"}
+            stroke="#dc3545"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="heart-icon"
+          >
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
           </svg>
-        </Link>
+        </button>
 
         {copied && <span className="copy-tooltip">Link copied!</span>}
+        {showFavoriteMessage && <span className="favorite-message">Recipe saved to favorites!</span>}
       </div>
 
       <h3 className="recipe-title">{recipe.title}</h3>
@@ -117,4 +152,3 @@ const RecipeCard = ({ recipe, onDelete, onDuplicate }) => {
 };
 
 export default RecipeCard;
-
