@@ -1,6 +1,6 @@
 // Recipe fetch
 export async function fetchRecipes() {
-  const response = await fetch('http://localhost:9000/api/recipes');
+  const response = await fetch('http://localhost:9000/api/recipes', {credentials: "include"});
 
   const contentType = response.headers.get('content-type');
   const text = await response.text();

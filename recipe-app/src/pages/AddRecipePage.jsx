@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import '../styles/RecipeDetailPage.css'; // Reuse the same CSS for consistency
+import { useAdminAuth } from '../context/AdminAuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const AddRecipePage = () => {
     const [title, setTitle] = useState('');
@@ -8,6 +10,15 @@ const AddRecipePage = () => {
     const [ingredients, setIngredients] = useState('');
     const [instructions, setInstructions] = useState('');
     const [message, setMessage] = useState(null);
+    const {auth} = useAdminAuth()
+    const navigate = useNavigate()
+
+    useEffect(() => {
+        if(!auth) {
+            alert("You are not admin!")
+            navigate("/")
+        }
+    }, [])
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -20,7 +31,7 @@ const AddRecipePage = () => {
         formData.append('image', image);
 
         try {
-            const res = await fetch('http://localhost:9000/api/recipes', {
+            const res = await fetch('http://localhost:9000/api/protected/recipes', {
                 method: 'POST',
                 body: formData,
             });

@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import '../styles/EditRecipePage.css';
+import { useAdminAuth } from '../context/AdminAuthContext';
 
 function EditRecipePage() {
     const { id } = useParams();
+    const {auth, loading} = useAdminAuth()
     const navigate = useNavigate();
     const [recipe, setRecipe] = useState({
         title: '',
@@ -16,6 +18,16 @@ function EditRecipePage() {
         image: null,
     });
     const [message, setMessage] = useState(null);
+
+    useEffect(() => {
+        if (!loading) {
+            if (!auth) {
+                alert("You are not admin!");
+                navigate("/");
+            }
+        }
+    }, [auth, loading, navigate]);
+
 
     useEffect(() => {
         fetch(`http://localhost:9000/api/recipes/${id}`)
@@ -86,7 +98,7 @@ function EditRecipePage() {
         }
 
         try {
-            const res = await fetch(`http://localhost:9000/api/recipes/${id}`, {
+            const res = await fetch(`http://localhost:9000/api/protected/recipes/${id}`, {
                 method: 'PUT',
                 body: formData,
             });

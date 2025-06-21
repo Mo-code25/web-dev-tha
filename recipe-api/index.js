@@ -1,14 +1,27 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const cookieParser = require("cookie-parser")
 const multer = require('multer');
 const path = require('path');
 const pool = require('./db');
+const fs = require('fs');
+const authenticateJWT = require('./auth');
+const jwt = require("jsonwebtoken");
+const { scrypt, timingSafeEqual } = require("crypto");
+const { promisify } = require("util");
+
+const scryptAsync = promisify(scrypt);
 
 const app = express();
 const PORT = 9000;
 
-app.use(cors());
+app.use(cors({
+  origin: "http://localhost:3000",
+    credentials: true
+}));
 app.use(express.json());
+app.use(cookieParser())
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // Serve static files
 
 // Setup multer
@@ -23,6 +36,68 @@ const storage = multer.diskStorage({
     }
 });
 const upload = multer({ storage });
+
+app.get("/api/protected/", authenticateJWT, async (req, res) => {
+    res.status(200).json({ message: "Logged in.", userId: req.user.userId });
+});
+
+// LOGIN
+app.post("/api/protected/login", async (req, res) => {
+    if (!req.body || !req.body.username || !req.body.password) {
+        return res.status(400).json({ message: "Invalid login credentials." });
+    }
+    const { username, password } = req.body;
+
+    try {
+        const results = await pool.query("SELECT * FROM users WHERE username = $1 LIMIT 1", [username]);
+        const user = results.rows[0]
+        if (!user) {
+            return res.status(401).json({ message: "Invalid login credentials." });
+        }
+        const [salt, key] = user.passwordhash.split(":");
+        const hashedBuffer = (await scryptAsync(password, salt, 64));
+        const keyBuffer = Buffer.from(key, "hex");
+        const validPassword = timingSafeEqual(hashedBuffer, keyBuffer);
+
+        if (!validPassword) {
+            return res.status(401).json({ message: "Invalid login credentials." });
+        }
+
+        const token = jwt.sign(
+            { userId: user.user_id },
+            process.env.JWT_SECRET,
+            { expiresIn: "30d" }
+        );
+
+        if (!token) {
+            return res.status(401).json({ message: "Invalid login credentials." });
+        }
+
+        res.cookie("auth_token", token, {
+            httpOnly: true,
+            secure: false,
+            maxAge: 2592000000,
+            sameSite: "lax",
+        });
+
+        res.status(200).json({ message: "Login successful.", userId: user.user_id });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Login failed." });
+    }
+});
+
+// LOGOUT 
+app.post("/api/protected/logout", async (req, res) => {
+    // Cookie löschen
+    res.clearCookie("auth_token", {
+        httpOnly: true,
+        secure: false, 
+        sameSite: "lax"
+    });
+
+    res.status(200).json({ message: "Logout successful." });
+});
 
 // GET all recipes
 app.get('/api/recipes', async (req, res) => {
@@ -116,7 +191,7 @@ app.get('/api/recipes/:id', async (req, res) => {
             }
 });
 // PUT Update recipe with file upload
-app.put('/api/recipes/:id', upload.single('image'), async (req, res) => {
+app.put('/api/protected/recipes/:id', authenticateJWT, upload.single('image'), async (req, res) => {
     const { id } = req.params;
     const { title, description, servings } = req.body;
     const imagePath = req.file ? `/uploads/${req.file.filename}` : null;
@@ -138,7 +213,7 @@ app.put('/api/recipes/:id', upload.single('image'), async (req, res) => {
     }
 });
 // POST Add recipe with file upload
-app.post('/api/recipes', upload.single('image'), async (req, res) => {
+app.post('/api/protected/recipes', authenticateJWT, upload.single('image'), async (req, res) => {
     const { title, description, servings } = req.body;
     const imagePath = req.file ? `/uploads/${req.file.filename}` : null;
 
@@ -154,7 +229,6 @@ app.post('/api/recipes', upload.single('image'), async (req, res) => {
     }
 });
 
-const fs = require('fs');
 
 // DELETE recipe by ID
 app.delete('/api/recipes/:id', async (req, res) => {

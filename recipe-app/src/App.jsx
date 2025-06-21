@@ -11,7 +11,6 @@ import FavoritesPage from './pages/FavoritesPage';
 import SearchResults from './pages/SearchResults';
 import { fetchRecipes } from './api/recipes'; // ✅ Named import
 import { AdminAuthProvider } from './context/AdminAuthContext';
-import AdminBasicAuth from './components/AdminBasicAuth.jsx';
 import AdminLogin from './components/AdminLogin';
 
 function App() {
@@ -35,17 +34,14 @@ function App() {
           <Route
             path="/add"
             element={
-              <AdminBasicAuth>
                 <AddRecipePage />
-              </AdminBasicAuth>
             }
           />
           <Route
             path="/edit/:id"
             element={
-              <AdminBasicAuth>
                 <EditRecipePage />
-              </AdminBasicAuth>
+              
             }
           />
           <Route path="/favorites" element={<FavoritesPage />} />
