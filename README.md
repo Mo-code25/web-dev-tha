@@ -134,3 +134,13 @@ VALUES ('Pasta', 'Noodles, Tomato Sauce', 'Boil pasta and add sauce');
 #to insert tables
 
 docker exec -i web-dev-tha-db-1 psql -U postgres -d recipes < init.sql
+
+
+# 1. Remove the local PostgreSQL data directory
+rm -rf ./recipe-api/postgres_data
+
+# 2. Stop and remove all running containers, including volumes
+docker compose down --volumes
+
+# 3. Rebuild and start the containers (this will re-run init.sql)
+docker compose up --build
