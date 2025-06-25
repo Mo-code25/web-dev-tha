@@ -3,7 +3,6 @@
   padding: 0;
   border-bottom: 1px solid #e0e0e0;
   font-family: "Comfortaa", sans-serif;
-  /* Make the header sticky */
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -21,7 +20,7 @@
 
 /* Logo section */
 .logo-section {
-  flex: 1;
+  flex: 0 0 auto;
   min-width: 150px;
 }
 
@@ -52,15 +51,16 @@
 
 /* Search section */
 .search-section {
-  flex: 2;
+  flex: 1;
   display: flex;
   justify-content: center;
   padding: 0 20px;
+  max-width: 500px;
 }
 
 .search-container {
-  max-width: 400px;
   width: 100%;
+  max-width: 400px;
 }
 
 .search-bar {
@@ -83,7 +83,7 @@
   background-color: #8cb369;
   color: white;
   border: none;
-  padding: 8px 12px;
+  padding: 10px 12px;
   border-radius: 0 4px 4px 0;
   cursor: pointer;
   font-size: 0.9rem;
@@ -97,10 +97,11 @@
 
 /* Navigation section */
 .nav-section {
-  flex: 1;
+  flex: 0 0 auto;
   display: flex;
   justify-content: flex-end;
   align-items: center;
+  gap: 15px;
 }
 
 .main-nav {
@@ -137,25 +138,24 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-left: 120px;
 }
 
 .admin-login-btn,
 .admin-logout-btn {
-    background-color: #8cb369;
-    color: white;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+  background-color: #8cb369;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 
 .admin-login-btn:hover,
 .admin-logout-btn:hover {
-    background-color: #4a766a;
+  background-color: #4a766a;
 }
 
 .admin-welcome {
@@ -171,36 +171,46 @@
   cursor: pointer;
   display: none;
   color: #5b8e7d;
-  margin-left: 15px;
+  padding: 5px;
+}
+
+/* Mobile Navigation */
+.main-nav {
+  position: relative;
+}
+
+.main-nav.open {
+  display: block;
 }
 
 /* Responsive styles */
 @media (max-width: 1024px) {
   .search-section {
-    flex: 1.5;
+    max-width: 350px;
+    padding: 0 15px;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .header-container {
-    flex-wrap: wrap;
-    height: auto;
-    padding: 15px 20px;
+    padding: 12px 20px;
+    gap: 10px;
   }
 
   .logo-section {
-    flex: 1;
+    flex: 0 0 auto;
+    min-width: 100px;
   }
 
   .search-section {
-    order: 3;
-    flex: 100%;
-    margin-top: 15px;
-    padding: 0;
+    flex: 1;
+    max-width: 250px;
+    padding: 0 10px;
   }
 
   .nav-section {
-    flex: auto;
+    flex: 0 0 auto;
+    gap: 8px;
   }
 
   .burger {
@@ -210,13 +220,14 @@
   .main-nav {
     display: none;
     position: absolute;
-    top: 70px;
+    top: calc(100% + 10px);
     right: 0;
     background-color: #f8f7f2;
-    padding: 15px;
-    border-radius: 0 0 0 8px;
-    box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     z-index: 100;
+    min-width: 200px;
   }
 
   .main-nav.open {
@@ -228,55 +239,177 @@
     gap: 15px;
   }
 
-  .admin-controls {
-  display: flex;
-  align-items: center;
-  gap: 120px;
-  margin-left: auto;
+  .nav-list li a {
+    padding: 10px 0;
+    display: block;
+    border-bottom: 1px solid #e0e0e0;
   }
 
-  .admin-login-btn,
-  .admin-logout-btn {
-    background-color: #8cb369;
-    color: white;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-
-  .admin-login-btn:hover,
-  .admin-logout-btn:hover {
-    background-color: #4a766a;
-  }
-
-  .admin-welcome {
-  font-size: 0.9rem;
-  color: #5b8e7d;
-  font-weight: 600;
+  .nav-list li:last-child a {
+    border-bottom: none;
   }
 }
 
 @media (max-width: 600px) {
   .header-container {
-    justify-content: space-between;
+    padding: 10px 15px;
+    gap: 8px;
+  }
+
+  .logo-section {
+    min-width: 80px;
+  }
+
+  .logo-img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .site-title {
+    font-size: 1.25rem;
   }
 
   .search-section {
-    margin-top: 10px;
+    flex: 1;
+    max-width: 200px;
+    padding: 0 8px;
   }
 
-  .search-container {
-    max-width: 100%;
+  .search-input {
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 8px 10px;
   }
 
-  .admin-login-btn {
-    margin-top: 10px;
-    display: block;
-    width: 100%;
+  .search-btn {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  .admin-controls {
+    gap: 6px;
+  }
+
+  .admin-login-btn,
+  .admin-logout-btn {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+
+  .admin-welcome {
+    font-size: 0.8rem;
+  }
+
+  .burger {
+    font-size: 1.4rem;
+    padding: 4px;
+  }
+
+  .main-nav {
+    right: 15px;
+    min-width: 180px;
   }
 }
 
+@media (max-width: 480px) {
+  .header-container {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+
+  .logo-section {
+    min-width: 70px;
+  }
+
+  .logo-container {
+    gap: 6px;
+  }
+
+  .site-title {
+    font-size: 1.1rem;
+  }
+
+  .search-section {
+    max-width: 160px;
+    padding: 0 6px;
+  }
+
+  .search-input {
+    padding: 7px 8px;
+    font-size: 16px;
+  }
+
+  .search-btn {
+    padding: 7px 8px;
+    font-size: 0.8rem;
+  }
+
+  .admin-controls {
+    gap: 4px;
+  }
+
+  .admin-login-btn,
+  .admin-logout-btn {
+    padding: 5px 6px;
+    font-size: 0.75rem;
+  }
+
+  .admin-welcome {
+    font-size: 0.75rem;
+  }
+
+  .burger {
+    font-size: 1.3rem;
+    padding: 3px;
+  }
+
+  .main-nav {
+    right: 12px;
+    padding: 15px;
+    min-width: 160px;
+  }
+}
+
+@media (max-width: 400px) {
+  .header-container {
+    padding: 6px 10px;
+    gap: 4px;
+  }
+
+  .logo-section {
+    min-width: 60px;
+  }
+
+  .site-title {
+    font-size: 1rem;
+  }
+
+  .search-section {
+    max-width: 140px;
+    padding: 0 4px;
+  }
+
+  .search-input {
+    padding: 6px 7px;
+    font-size: 16px;
+  }
+
+  .search-btn {
+    padding: 6px 7px;
+    font-size: 0.75rem;
+  }
+
+  .admin-login-btn,
+  .admin-logout-btn {
+    padding: 4px 5px;
+    font-size: 0.7rem;
+  }
+
+  .admin-welcome {
+    font-size: 0.7rem;
+  }
+
+  .burger {
+    font-size: 1.2rem;
+    padding: 2px;
+  }
+}
