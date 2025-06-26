@@ -116,7 +116,7 @@ function RecipeListPage() {
                         <FilterCategory
                             title="Diet"
                             category="diet"
-                            options={["Dairy Free", "Egg Free", "Sugar Free", "Gluten Free"]}
+                            options={["Dairy Free", "Sugar Free"]}
                             selected={filters.diet}
                             onChange={(value) => handleCheckboxChange("diet", value)}
                         />
@@ -124,26 +124,12 @@ function RecipeListPage() {
                         <FilterCategory
                             title="Allergies"
                             category="allergies"
-                            options={["Gluten", "Legumes", "Grain", "Fruits"]}
+                            options={["Gluten", "Grain"]}
                             selected={filters.allergies}
                             onChange={(value) => handleCheckboxChange("allergies", value)}
                         />
 
-                        <FilterCategory
-                            title="Cuisine"
-                            category="cuisine"
-                            options={["Asian", "Italian", "Chinese", "Thai"]}
-                            selected={filters.cuisine}
-                            onChange={(value) => handleCheckboxChange("cuisine", value)}
-                        />
-
-                        <FilterCategory
-                            title="Types"
-                            category="types"
-                            options={["Breakfast", "Main Dishes", "Appetizers"]}
-                            selected={filters.types}
-                            onChange={(value) => handleCheckboxChange("types", value)}
-                        />
+                    
 
                         <button className="reset-btn" onClick={resetFilters}>
                             Reset Filters
