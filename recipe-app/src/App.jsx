@@ -11,7 +11,6 @@ import FavoritesPage from './pages/FavoritesPage';
 import SearchResults from './pages/SearchResults';
 import { fetchRecipes } from './api/recipes';
 import { AdminAuthProvider } from './context/AdminAuthContext';
-import AdminLogin from './components/AdminLogin';
 
 function App() {
   const [recipes, setRecipes] = useState([]);
