@@ -134,7 +134,7 @@ INSERT INTO ingredients (name) VALUES
 
 -- ===== INSERT ALL 50 RECIPES =====
 INSERT INTO recipes (title, description, image_path, servings, prep_time, cook_time, allergies, diet) VALUES
-('Spaghetti Bolognese', 'Ein italienischer Klassiker.', 'uploads/spaghetti.webp', 4, 15, 30, ARRAY['Gluten', 'Grain'], ARRAY['Dairy Free', 'Sugar Free']),
+('Spaghetti Bolognese', 'Ein italienischer Klassiker.', 'uploads/spaghetti.jpg', 4, 15, 30, ARRAY['Gluten', 'Grain'], ARRAY['Dairy Free', 'Sugar Free']),
 ('Chicken Stir Fry', 'Schnelles asiatisches Gericht mit Hähnchen und Gemüse.', 'uploads/stirfry.jpg', 2, 10, 15, ARRAY['Gluten', 'Grain'], ARRAY['Dairy Free', 'Sugar Free']),
 ('Pancakes', 'Leckere Frühstückspfannkuchen.', 'uploads/pancakes.jpg', 4, 10, 10, ARRAY['Gluten', 'Grain'], ARRAY['Dairy Free', 'Sugar Free']),
 ('Vegetable Curry', 'Würziges vegetarisches Curry.', 'uploads/curry.jpg', 3, 20, 25, ARRAY[]::TEXT[], ARRAY[]::TEXT[]),
