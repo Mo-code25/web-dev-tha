@@ -5,7 +5,7 @@ export async function fetchRecipes() {
   const contentType = response.headers.get('content-type');
   const text = await response.text();
 
-  console.log("Raw response text:", text); // 👈 See what you're actually getting
+  console.log("Raw response text:", text);
 
   if (!response.ok) {
     throw new Error(`Server responded with status ${response.status}`);

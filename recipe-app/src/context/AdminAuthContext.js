@@ -4,7 +4,7 @@ const AdminAuthContext = createContext();
 
 export const AdminAuthProvider = ({ children }) => {
   const [auth, setAuth] = useState(null);
-  const [loading, setLoading] = useState(true); // NEU
+  const [loading, setLoading] = useState(true);
 
 useEffect(() => {
     const checkAuth = async () => {

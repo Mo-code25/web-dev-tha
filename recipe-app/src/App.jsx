@@ -9,7 +9,7 @@ import EditRecipePage from './pages/EditRecipePage';
 import Footer from './components/Footer';
 import FavoritesPage from './pages/FavoritesPage';
 import SearchResults from './pages/SearchResults';
-import { fetchRecipes } from './api/recipes'; // ✅ Named import
+import { fetchRecipes } from './api/recipes';
 import { AdminAuthProvider } from './context/AdminAuthContext';
 import AdminLogin from './components/AdminLogin';
 
@@ -30,7 +30,6 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/recipes" element={<RecipeListPage />} />
           <Route path="/recipes/:id" element={<RecipeDetailPage />} />
-          <Route path="/admin-login" element={<AdminLogin />} />
           <Route
             path="/add"
             element={

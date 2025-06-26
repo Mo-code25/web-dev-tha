@@ -1,6 +1,6 @@
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
-import RecipeCard from "../components/RecipeCard"; // ✅ Import RecipeCard
+import RecipeCard from "../components/RecipeCard"; 
 
 function useQuery() {
   return new URLSearchParams(useLocation().search);
