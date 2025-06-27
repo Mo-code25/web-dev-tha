@@ -27,7 +27,6 @@ function scrollHeader(){
 }
 window.addEventListener('scroll', scrollHeader)
 
-/*=============== CHATGPT ===============*/
 // =============== FILTER RECIPES BY SEARCH ===============
 document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('searchInput');

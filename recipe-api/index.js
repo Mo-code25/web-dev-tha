@@ -246,7 +246,6 @@ app.delete('/api/recipes/:id', async (req, res) => {
         // Delete the recipe
         await pool.query('DELETE FROM recipes WHERE recipe_id = $1', [id]);
 
-        // Optionally delete image from disk
         if (imagePath) {
             const fullPath = path.join(__dirname, imagePath);
             fs.unlink(fullPath, (err) => {
